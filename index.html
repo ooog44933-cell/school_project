@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Вологда — Душа Русского Севера</title>
-    <!-- Красный стиль ярлыка -->
+    <!-- Красный стиль ярлыка + квадратная иконка -->
     <meta name="theme-color" content="#c0392b">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="icon" type="image/png" href="images/favicon.png">
-    <link rel="apple-touch-icon" href="images/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/favicon.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -29,9 +29,21 @@
             padding: 1.5rem 1.2rem 1rem 1.5rem; background: #faf8f5;
             scrollbar-width: thin; scrollbar-color: #d6cbb8 transparent;
             display: flex; flex-direction: column;
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.3s ease;
         }
         .left-panel::-webkit-scrollbar { width: 6px; }
         .left-panel::-webkit-scrollbar-thumb { background: #d6cbb8; border-radius: 3px; }
+
+        /* Режим «только карта» */
+        body.map-only .left-panel {
+            transform: translateX(-100%);
+            opacity: 0;
+            pointer-events: none;
+            position: absolute;
+        }
+        body.map-only .chat-widget { opacity: 0; pointer-events: none; }
+        body.map-only .admin-fab { opacity: 0; pointer-events: none; }
+        body.map-only .right-panel { flex: 1; height: 100vh; }
 
         header {
             margin-bottom: 1.5rem; background: #fff; border-radius: 24px;
@@ -91,7 +103,13 @@
         .attraction-block:hover .block-image { transform: scale(1.03); }
         .block-image img { width: 100%; height: 100%; object-fit: cover; }
         .block-title { flex: 1; }
-        .block-title h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.3px; margin-bottom: 0.2rem; }
+        .block-title h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.3px; margin-bottom: 0.2rem; display: flex; align-items: center; gap: 0.4rem; }
+        .block-title h2 .num {
+            display: inline-flex; align-items: center; justify-content: center;
+            min-width: 22px; height: 22px; border-radius: 50%;
+            background: #c0392b; color: #fff; font-size: 0.75rem; font-weight: 700;
+            flex-shrink: 0;
+        }
         .block-rating-mini { display: flex; align-items: center; gap: 0.3rem; font-size: 0.8rem; color: #86868b; }
 
         .block-details {
@@ -109,6 +127,8 @@
         .btn { border: none; padding: 0.6rem 1.2rem; border-radius: 40px; font-size: 0.82rem; font-weight: 500; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 0.5rem; transition: all 0.3s ease; }
         .btn-primary { background: #1d1d1f; color: #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
         .btn-primary:hover { background: #c0392b; transform: translateY(-1px); box-shadow: 0 6px 15px rgba(192,57,43,0.3); }
+        .btn-fact { background: #f5b342; color: #1d1d1f; box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
+        .btn-fact:hover { background: #e8c9a0; transform: translateY(-1px); box-shadow: 0 6px 15px rgba(245,179,66,0.3); }
 
         .footer-note {
             margin-top: auto; padding-top: 1.5rem; padding-bottom: 0.5rem;
@@ -125,14 +145,16 @@
             animation: fadeInRight 0.8s ease 0.3s forwards; opacity: 0; overflow: hidden;
             transition: margin-right 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
         }
-        /* Сдвиг карты при открытой админке (на широких экранах) */
         body.admin-open .right-panel { margin-right: 340px; }
         #map-container {
             flex: 1; width: 100%; position: relative; overflow: hidden;
             background: #e8e4dc;
+            cursor: default;
         }
         #map-wrapper {
             position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            transition: transform 0.15s ease-out;
+            transform-origin: center center;
         }
         #map-wrapper img {
             width: 100%; height: 100%; object-fit: cover; display: block;
@@ -167,10 +189,22 @@
             position: absolute; bottom: 30px; right: 30px; z-index: 20;
             background: rgba(255,255,255,0.9); backdrop-filter: blur(8px);
             border-radius: 40px; padding: 0.6rem 1.2rem;
-            display: flex; align-items: center; gap: 0.8rem;
+            display: flex; align-items: center; gap: 0.6rem;
             box-shadow: 0 4px 20px rgba(0,0,0,0.1);
             font-size: 0.8rem; color: #4a4a4a;
         }
+        .zoom-btn {
+            background: none; border: none; cursor: pointer;
+            width: 28px; height: 28px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1rem; color: #1d1d1f; transition: background 0.2s;
+        }
+        .zoom-btn:hover { background: #f5efe8; }
+        .zoom-btn:disabled { opacity: 0.4; cursor: default; }
+        .map-controls input[type=range] {
+            width: 100px; accent-color: #c0392b; cursor: pointer;
+        }
+
         .map-hint {
             position: absolute; top: 16px; left: 50%; transform: translateX(-50%);
             background: rgba(255,255,255,0.85); backdrop-filter: blur(6px);
@@ -178,6 +212,17 @@
             font-size: 0.78rem; color: #4a4a4a; z-index: 20; pointer-events: none;
             white-space: nowrap; box-shadow: 0 2px 12px rgba(0,0,0,0.06);
         }
+        .map-only-toggle {
+            position: absolute; top: 16px; right: 16px; z-index: 25;
+            width: 40px; height: 40px; border-radius: 50%;
+            background: rgba(255,255,255,0.9); backdrop-filter: blur(6px);
+            border: none; cursor: pointer; font-size: 1rem; color: #1d1d1f;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+            display: flex; align-items: center; justify-content: center;
+            transition: background 0.2s;
+        }
+        .map-only-toggle:hover { background: #c0392b; color: #fff; }
+        .map-only-toggle.active { background: #c0392b; color: #fff; }
 
         /* Кнопка админки */
         .admin-fab {
@@ -277,9 +322,14 @@
         .modal-section p { font-size: 0.92rem; color: #4a4a4a; line-height: 1.7; }
         .modal-contact { background: #faf8f5; border-radius: 14px; padding: 1rem 1.2rem; font-size: 0.9rem; line-height: 1.8; }
         .modal-contact i { color: #c0392b; width: 20px; }
+        .modal-fact {
+            background: #faf8f5; border-radius: 14px; padding: 1rem 1.2rem;
+            font-size: 0.95rem; line-height: 1.7; color: #4a4a4a;
+            border-left: 4px solid #f5b342; font-style: italic;
+        }
 
         /* Чат */
-        .chat-widget { position: fixed; bottom: 24px; right: 24px; z-index: 9999; transition: right 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+        .chat-widget { position: fixed; bottom: 24px; right: 24px; z-index: 9999; transition: right 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.3s ease; }
         body.admin-open .chat-widget { right: 364px; }
         .chat-toggle { width: 60px; height: 60px; background: #1d1d1f; color: #fff; border: none; border-radius: 50%; font-size: 1.5rem; cursor: pointer; box-shadow: 0 8px 25px rgba(0,0,0,0.2); transition: all 0.3s ease; }
         .chat-toggle:hover { background: #c0392b; transform: scale(1.05) rotate(-5deg); }
@@ -326,8 +376,10 @@
             .header-top { gap: 0.8rem; } .bird-icon { width: 50px; height: 50px; }
             .attraction-block.open .block-details { max-height: 700px; }
             .map-controls { bottom: 16px; right: 16px; padding: 0.4rem 0.9rem; }
+            .map-controls input[type=range] { width: 70px; }
             .admin-fab { bottom: 16px; left: 16px; width: 40px; height: 40px; font-size: 1rem; }
             .admin-panel { width: 100%; max-width: 340px; }
+            body.map-only .right-panel { height: 100vh; }
         }
     </style>
 </head>
@@ -357,15 +409,18 @@
         </div>
 
         <div class="right-panel" id="rightPanel">
-            <div class="map-hint"><i class="fas fa-mouse-pointer"></i> Клик по метке — информация</div>
+            <div class="map-hint"><i class="fas fa-mouse-pointer"></i> Клик по метке — информация · Колесо — масштаб</div>
             <div id="map-container">
                 <div id="map-wrapper">
                     <img src="images/map-vologda.webp" alt="Карта Вологды" id="mapImage">
                     <!-- Метки добавляются через JS -->
                 </div>
                 <div class="map-controls">
-                    <span style="font-size:0.75rem; color:#86868b;"><i class="fas fa-map"></i> Статичная карта</span>
+                    <button class="zoom-btn" id="zoomOut" title="Уменьшить"><i class="fas fa-minus"></i></button>
+                    <input type="range" id="zoomSlider" min="0" max="100" value="0">
+                    <button class="zoom-btn" id="zoomIn" title="Увеличить"><i class="fas fa-plus"></i></button>
                 </div>
+                <button class="map-only-toggle" id="mapOnlyToggle" title="Только карта"><i class="fas fa-expand"></i></button>
                 <button class="admin-fab" id="adminFab" title="Админ-панель"><i class="fas fa-cog"></i></button>
             </div>
         </div>
@@ -446,6 +501,8 @@
         // ---------- Константы ----------
         const ADMIN_PASSWORD = 'admin';
         const MARKERS_FILE = 'markers.json';
+        const MIN_SCALE = 1;
+        const MAX_SCALE = 5;
 
         // ---------- Данные о достопримечательностях ----------
         const attractions = [
@@ -455,6 +512,7 @@
                 phone: '8 (8172) 72-25-11',
                 desc: 'Историко-архитектурный ансамбль, заложенный как крепость в 1567 году по приказу Ивана Грозного.',
                 history: 'Вологодский кремль был заложен в 1565–1567 годах по указу Ивана Грозного. До наших дней сохранились Софийский собор и комплекс Архиерейского двора. Сегодня здесь располагается Вологодский государственный музей-заповедник.',
+                fact: 'Считается, что именно в Вологде Иван Грозный хранил свою казну. В подвалах Софийского собора долгое время искали легендарную библиотеку царя. А ещё есть легенда: когда царь наблюдал за строительством, на него упала черепица — после этого он охладел к Вологде и уехал.',
                 image: 'images/kremlin.jpe',
                 markerX: 50.5, markerY: 51.5
             },
@@ -464,6 +522,7 @@
                 phone: '8 (8172) 72-25-11',
                 desc: 'Древнейшее сохранившееся каменное сооружение Вологды (1568–1570).',
                 history: 'Софийский собор построен в 1568–1570 годах по распоряжению Ивана Грозного как главный храм города. Внутри сохранились уникальные фрески 1686–1688 годов.',
+                fact: 'На колокольне Софийского собора установлены куранты, которые бьют каждые 15 минут. А ещё в соборе находится усыпальница вологодских архиереев.',
                 image: 'images/sofia.jpe',
                 markerX: 52.5, markerY: 52.5
             },
@@ -473,6 +532,7 @@
                 phone: '8 (8172) 72-16-56',
                 desc: 'Посвящён знаменитому вологодскому кружеву. Промысел возник в XIX веке.',
                 history: 'Музей кружева открылся в 2010 году в здании начала XIX века. Экспозиция рассказывает об истории вологодского кружева с конца XIX по начало XXI века.',
+                fact: 'Вологодское кружево плели на коклюшках. В 1876 году вологодские кружевницы получили золотую медаль на Всемирной выставке в Париже — так кружево стало мировым брендом.',
                 image: 'images/lace.jpe',
                 markerX: 54.5, markerY: 54.5
             },
@@ -482,6 +542,7 @@
                 phone: '— (объект культурного наследия)',
                 desc: 'Старейшее сохранившееся деревянное здание Вологды (1790-е).',
                 history: 'Дом Засецких — один из лучших образцов деревянного зодчества Вологды. Построен в конце XVIII века. Объект культурного наследия федерального значения.',
+                fact: 'В Вологде когда-то насчитывалось более 400 деревянных домов с резными палисадами. Дом Засецких — старейший из сохранившихся.',
                 image: 'images/zasetsky.jpe',
                 markerX: 43.0, markerY: 42.0
             },
@@ -491,6 +552,7 @@
                 phone: '8 (8172) 56-21-07',
                 desc: 'Здесь в 1911–1912 годах жил И. В. Сталин в ссылке.',
                 history: 'Музей открылся в 2006 году в деревянном доме начала XX века. Экспозиция рассказывает о ссыльных: Сталине, Бердяеве, Луначарском.',
+                fact: 'В конце XIX века Вологда была одним из крупнейших центров политической ссылки в Российской империи. Здесь в разное время отбывали ссылку более 10 000 человек.',
                 image: 'images/exile.jpe',
                 markerX: 45.5, markerY: 45.5
             },
@@ -500,6 +562,7 @@
                 phone: '8 (8172) 75-27-59',
                 desc: 'Пётр I останавливался здесь пять раз. Первый музей Вологды.',
                 history: 'Дом Петра I — памятник архитектуры XVII века. Пётр I останавливался здесь пять раз. В 1872 году в здании был основан первый музей города.',
+                fact: 'Пётр I посещал Вологду для осмотра корабельных лесов и складов. Именно здесь он принимал решения о развитии флота на Севере.',
                 image: 'images/peter.jpe',
                 markerX: 56.0, markerY: 45.0
             },
@@ -509,6 +572,7 @@
                 phone: '— (городская скульптура)',
                 desc: 'Стела в честь 800-летия основания города, установленная в 1947 году.',
                 history: 'Обелиск в честь 800-летия Вологды был торжественно открыт в 1947 году на Кремлёвской площади. Монумент представляет собой высокую стелу с двуглавым орлом на вершине.',
+                fact: 'Обелиск был установлен в тяжёлое послевоенное время — в 1947 году. На его вершине — двуглавый орёл, а у подножия — барельефы, рассказывающие об истории города.',
                 image: 'images/obelisk.webp',
                 markerX: 51.0, markerY: 52.0
             },
@@ -518,6 +582,7 @@
                 phone: '8 (8172) 21-14-17',
                 desc: 'Музей быта вологжан до революции: интерьеры гостиной, кабинета, столовой.',
                 history: 'Первый этаж рассказывает о быте жителей Вологды до революции. Воссозданы интерьеры гостиной, кабинета, столовой и детской.',
+                fact: 'В музее воссозданы интерьеры гостиной, кабинета, столовой и детской. На втором этаже — выставка вологодского портрета XVII–XIX веков.',
                 image: 'images/mir-veshchey.jpg',
                 markerX: 44.0, markerY: 40.0
             },
@@ -527,6 +592,7 @@
                 phone: '— (городская скульптура)',
                 desc: 'Памятник поэту, предшественнику Пушкина. Установлен в 1987 году.',
                 history: 'Памятник Константину Батюшкову установлен в 1987 году к 200-летию со дня рождения поэта. Батюшков родился в Вологде в 1787 году.',
+                fact: 'Батюшков считается предшественником Пушкина. Спешившийся поэт держит в поводу наклонившего голову коня — скульптура установлена на Кремлёвской площади.',
                 image: 'images/batyushkov.jpg',
                 markerX: 49.0, markerY: 50.0
             }
@@ -544,7 +610,7 @@
                     <div class="block-header">
                         <div class="block-image"><img src="${attr.image}" onerror="this.style.display='none';this.parentElement.innerHTML='<i class=\\'fas fa-image\\'></i>';"></div>
                         <div class="block-title">
-                            <h2>${attr.name}</h2>
+                            <h2><span class="num">${i + 1}</span> ${attr.name}</h2>
                             <div class="block-rating-mini"><i class="fas fa-map-pin" style="color:#c0392b;"></i> ${attr.address}</div>
                         </div>
                     </div>
@@ -556,6 +622,7 @@
                         </div>
                         <div class="btn-group">
                             <button class="btn btn-primary info-btn" data-i="${i}"><i class="fas fa-book-open"></i> Подробнее</button>
+                            <button class="btn btn-fact fact-btn" data-i="${i}"><i class="fas fa-lightbulb"></i> Факт</button>
                         </div>
                     </div>
                 </div>`;
@@ -570,26 +637,36 @@
         const modalOverlay = document.getElementById('modalOverlay');
         const modalContent = document.getElementById('modalContent');
 
-        function openModal(attr) {
-            modalContent.innerHTML = `
-                <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
-                <div class="modal-image"><img src="${attr.image}" onerror="this.style.display='none';this.parentElement.innerHTML='<i class=\\'fas fa-image\\'></i>';"></div>
-                <h2>${attr.name}</h2>
-                <div class="modal-section">
-                    <h3><i class="fas fa-info-circle"></i> Описание</h3>
-                    <p>${attr.desc}</p>
-                </div>
-                <div class="modal-section">
-                    <h3><i class="fas fa-history"></i> История</h3>
-                    <p>${attr.history}</p>
-                </div>
-                <div class="modal-section">
-                    <h3><i class="fas fa-address-book"></i> Контакты</h3>
-                    <div class="modal-contact">
-                        <div><i class="fas fa-phone-alt"></i> ${attr.phone}</div>
-                        <div><i class="fas fa-location-dot"></i> ${attr.address}</div>
+        function openModal(attr, showFact) {
+            if (showFact) {
+                modalContent.innerHTML = `
+                    <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+                    <h2><i class="fas fa-lightbulb" style="color:#f5b342;"></i> ${attr.name}</h2>
+                    <div class="modal-section">
+                        <h3><i class="fas fa-star"></i> Интересный факт</h3>
+                        <div class="modal-fact">${attr.fact}</div>
+                    </div>`;
+            } else {
+                modalContent.innerHTML = `
+                    <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+                    <div class="modal-image"><img src="${attr.image}" onerror="this.style.display='none';this.parentElement.innerHTML='<i class=\\'fas fa-image\\'></i>';"></div>
+                    <h2>${attr.name}</h2>
+                    <div class="modal-section">
+                        <h3><i class="fas fa-info-circle"></i> Описание</h3>
+                        <p>${attr.desc}</p>
                     </div>
-                </div>`;
+                    <div class="modal-section">
+                        <h3><i class="fas fa-history"></i> История</h3>
+                        <p>${attr.history}</p>
+                    </div>
+                    <div class="modal-section">
+                        <h3><i class="fas fa-address-book"></i> Контакты</h3>
+                        <div class="modal-contact">
+                            <div><i class="fas fa-phone-alt"></i> ${attr.phone}</div>
+                            <div><i class="fas fa-location-dot"></i> ${attr.address}</div>
+                        </div>
+                    </div>`;
+            }
             modalOverlay.classList.add('active');
             document.getElementById('modalClose').addEventListener('click', () => modalOverlay.classList.remove('active'));
         }
@@ -597,18 +674,112 @@
         document.querySelectorAll('.info-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
                 e.stopPropagation();
-                openModal(attractions[parseInt(btn.dataset.i)]);
+                openModal(attractions[parseInt(btn.dataset.i)], false);
+            });
+        });
+        document.querySelectorAll('.fact-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                openModal(attractions[parseInt(btn.dataset.i)], true);
             });
         });
         modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) modalOverlay.classList.remove('active'); });
 
-        // ---------- Карта: статичная, без перетаскивания ----------
+        // ---------- Карта: масштабирование с границами ----------
         const mapWrapper = document.getElementById('map-wrapper');
         const mapImage = document.getElementById('mapImage');
         const mapContainer = document.getElementById('map-container');
+        const zoomSlider = document.getElementById('zoomSlider');
+        const zoomIn = document.getElementById('zoomIn');
+        const zoomOut = document.getElementById('zoomOut');
+
+        let scale = 1;
+        let translateX = 0;
+        let translateY = 0;
+        let isDragging = false;
+        let startX, startY;
+
+        function updateMapTransform() {
+            mapWrapper.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+        }
+
+        function clampPan() {
+            const rect = mapContainer.getBoundingClientRect();
+            const w = rect.width;
+            const h = rect.height;
+            // При scale = 1 карта точно по размеру контейнера.
+            // При scale > 1 — сдвиг ограничен, чтобы не было пустых полей.
+            const maxX = (w * (scale - 1)) / 2;
+            const maxY = (h * (scale - 1)) / 2;
+            translateX = Math.max(-maxX, Math.min(maxX, translateX));
+            translateY = Math.max(-maxY, Math.min(maxY, translateY));
+        }
+
+        function applyScale(newScale) {
+            scale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, newScale));
+            clampPan();
+            updateMapTransform();
+            zoomSlider.value = Math.round(((scale - MIN_SCALE) / (MAX_SCALE - MIN_SCALE)) * 100);
+            zoomOut.disabled = scale <= MIN_SCALE;
+            zoomIn.disabled = scale >= MAX_SCALE;
+        }
+
+        // Перетаскивание (только при увеличенном масштабе)
+        mapContainer.addEventListener('mousedown', (e) => {
+            if (e.target.closest('.map-marker') || e.target.closest('.map-controls') || e.target.closest('.admin-fab') || e.target.closest('.map-only-toggle')) return;
+            if (scale <= 1) return;
+            isDragging = true;
+            startX = e.clientX - translateX;
+            startY = e.clientY - translateY;
+            mapContainer.style.cursor = 'grabbing';
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            translateX = e.clientX - startX;
+            translateY = e.clientY - startY;
+            clampPan();
+            updateMapTransform();
+        });
+
+        window.addEventListener('mouseup', () => {
+            isDragging = false;
+            mapContainer.style.cursor = '';
+        });
+
+        // Масштабирование колесом
+        mapContainer.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            const delta = e.deltaY > 0 ? -0.15 : 0.15;
+            applyScale(scale + delta);
+        }, { passive: false });
+
+        // Ползунок и кнопки
+        zoomSlider.addEventListener('input', () => {
+            const val = parseFloat(zoomSlider.value);
+            applyScale(MIN_SCALE + (val / 100) * (MAX_SCALE - MIN_SCALE));
+        });
+
+        zoomIn.addEventListener('click', () => applyScale(scale + 0.3));
+        zoomOut.addEventListener('click', () => applyScale(scale - 0.3));
+
+        // Режим «только карта»
+        const mapOnlyToggle = document.getElementById('mapOnlyToggle');
+        mapOnlyToggle.addEventListener('click', () => {
+            document.body.classList.toggle('map-only');
+            mapOnlyToggle.classList.toggle('active');
+            const icon = mapOnlyToggle.querySelector('i');
+            if (document.body.classList.contains('map-only')) {
+                icon.className = 'fas fa-compress';
+                mapOnlyToggle.title = 'Показать всё';
+            } else {
+                icon.className = 'fas fa-expand';
+                mapOnlyToggle.title = 'Только карта';
+            }
+        });
 
         // ---------- Пользовательские метки ----------
-        let customMarkers = []; // { id, name, desc, phone, x, y }
+        let customMarkers = [];
 
         function findAttractionByName(name) {
             return attractions.find(a => a.name.toLowerCase() === name.toLowerCase());
@@ -628,16 +799,17 @@
                     e.stopPropagation();
                     const found = findAttractionByName(m.name);
                     if (found) {
-                        openModal(found);
+                        openModal(found, false);
                     } else {
                         openModal({
                             name: m.name,
                             desc: m.desc || 'Без описания',
                             history: m.desc || 'Информация отсутствует.',
+                            fact: 'Интересный факт не указан.',
                             phone: m.phone || '—',
                             address: 'Координаты: ' + m.x.toFixed(1) + '%, ' + m.y.toFixed(1) + '%',
                             image: ''
-                        });
+                        }, false);
                     }
                 });
                 mapWrapper.appendChild(marker);
@@ -656,7 +828,7 @@
                     }
                 }
             } catch (e) {
-                console.warn('markers.json не найден или недоступен — используются пустые метки.', e);
+                console.warn('markers.json не найден или недоступен.', e);
             }
         }
 
@@ -709,7 +881,7 @@
 
         mapContainer.addEventListener('click', (e) => {
             if (!isAdmin || !adminPanel.classList.contains('open')) return;
-            if (e.target.closest('.map-marker') || e.target.closest('.map-controls') || e.target.closest('.admin-fab')) return;
+            if (e.target.closest('.map-marker') || e.target.closest('.map-controls') || e.target.closest('.admin-fab') || e.target.closest('.map-only-toggle')) return;
             const rect = mapContainer.getBoundingClientRect();
             const x = ((e.clientX - rect.left) / rect.width) * 100;
             const y = ((e.clientY - rect.top) / rect.height) * 100;
@@ -798,11 +970,15 @@
             URL.revokeObjectURL(url);
         });
 
-        // Загружаем метки из файла при старте
+        // Инициализация карты
         if (mapImage.complete) {
+            applyScale(1);
             loadMarkersFromFile();
         } else {
-            mapImage.addEventListener('load', loadMarkersFromFile);
+            mapImage.addEventListener('load', () => {
+                applyScale(1);
+                loadMarkersFromFile();
+            });
         }
 
         // ---------- Чат ----------
