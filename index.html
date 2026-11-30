@@ -4,7 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Вологда — Душа Русского Севера</title>
+    <!-- Красный стиль ярлыка -->
+    <meta name="theme-color" content="#c0392b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/favicon.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -18,8 +23,6 @@
         @keyframes fadeInRight { from { opacity: 0; } to { opacity: 1; } }
         @keyframes cardAppear { from { opacity: 0; transform: translateY(40px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
         @keyframes flyInBird { from { opacity: 0; transform: translateX(-20px) rotate(-15deg); } to { opacity: 1; transform: translateX(0) rotate(0deg); } }
-        @keyframes flash { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
-        @keyframes rollAppear { from { opacity: 0; transform: translateY(10px) scale(0.8); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
         .left-panel {
             width: 520px; min-width: 400px; height: 100vh; overflow-y: auto;
@@ -43,11 +46,9 @@
         .header-top { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem; }
         .bird-icon { width: 60px; height: 60px; flex-shrink: 0; animation: flyInBird 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s forwards; opacity: 0; }
         .bird-icon img { width: 100%; height: 100%; object-fit: contain; }
-        .header-titles h1 { font-size: 1.45rem; font-weight: 300; letter-spacing: -0.5px; line-height: 1.2; color: #1d1d1f; position: relative; display: inline-block; }
-        .header-titles h1 b { font-weight: 700; color: #1d1d1f; position: relative; }
-        .header-titles h1 b:hover .lightning { animation: flash 0.6s ease; }
+        .header-titles h1 { font-size: 1.45rem; font-weight: 300; letter-spacing: -0.5px; line-height: 1.2; color: #1d1d1f; }
+        .header-titles h1 b { font-weight: 700; color: #1d1d1f; }
         .header-titles h1 span { font-weight: 600; color: #c0392b; }
-        .lightning { display: inline-block; color: #f5b342; font-size: 0.9rem; margin-left: 0.2rem; opacity: 0; transition: opacity 0.2s; }
         .subtitle { font-size: 0.85rem; color: #86868b; margin-top: 0.5rem; line-height: 1.4; }
 
         .attractions-list { display: flex; flex-direction: column; gap: 1rem; padding-top: 0.5rem; margin-bottom: 2rem; }
@@ -116,26 +117,22 @@
             align-items: center; justify-content: center; gap: 0.4rem; flex-shrink: 0;
         }
         .footer-note i { font-size: 0.9rem; color: #c0392b; }
-        .footer-note .drum {
-            display: inline-block; opacity: 0; font-size: 0.9rem; color: #b8945c;
-            transition: opacity 0.3s; cursor: help; margin-left: 0.3rem;
-        }
-        .footer-note:hover .drum { opacity: 1; }
 
         /* Правая панель с картой */
         .right-panel {
             flex: 1; height: 100vh; display: flex; flex-direction: column;
             background: #e8e4dc; position: relative;
             animation: fadeInRight 0.8s ease 0.3s forwards; opacity: 0; overflow: hidden;
+            transition: margin-right 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
         }
+        /* Сдвиг карты при открытой админке (на широких экранах) */
+        body.admin-open .right-panel { margin-right: 340px; }
         #map-container {
             flex: 1; width: 100%; position: relative; overflow: hidden;
             background: #e8e4dc;
         }
         #map-wrapper {
             position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            transform-origin: center center;
-            transition: transform 0.1s ease-out;
         }
         #map-wrapper img {
             width: 100%; height: 100%; object-fit: cover; display: block;
@@ -174,14 +171,6 @@
             box-shadow: 0 4px 20px rgba(0,0,0,0.1);
             font-size: 0.8rem; color: #4a4a4a;
         }
-        .roll-hidden {
-            position: absolute; bottom: 80px; right: 30px; z-index: 25;
-            width: 34px; height: 34px; opacity: 0; pointer-events: none;
-            transition: opacity 0.4s ease; font-size: 1.6rem; line-height: 1;
-            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
-        }
-        .map-controls:hover ~ .roll-hidden { opacity: 1; animation: rollAppear 0.5s ease; }
-
         .map-hint {
             position: absolute; top: 16px; left: 50%; transform: translateX(-50%);
             background: rgba(255,255,255,0.85); backdrop-filter: blur(6px);
@@ -230,6 +219,7 @@
             width: 100%; padding: 0.7rem; border: none; border-radius: 12px;
             background: #1d1d1f; color: #fff; font-size: 0.85rem; font-weight: 600;
             cursor: pointer; transition: background 0.2s; margin-top: 0.3rem;
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
         }
         .admin-btn:hover { background: #c0392b; }
         .admin-btn.secondary { background: #f5efe8; color: #1d1d1f; }
@@ -249,6 +239,11 @@
         }
         .admin-list-item button:hover { background: #fdecea; }
         .admin-coords { font-size: 0.75rem; color: #86868b; margin-top: 0.3rem; }
+        .admin-note {
+            font-size: 0.72rem; color: #86868b; background: #faf8f5;
+            padding: 0.7rem; border-radius: 10px; margin-top: 1rem; line-height: 1.5;
+        }
+        .admin-note b { color: #1d1d1f; }
 
         /* Модальное окно */
         .modal-overlay {
@@ -284,7 +279,8 @@
         .modal-contact i { color: #c0392b; width: 20px; }
 
         /* Чат */
-        .chat-widget { position: fixed; bottom: 24px; right: 24px; z-index: 9999; }
+        .chat-widget { position: fixed; bottom: 24px; right: 24px; z-index: 9999; transition: right 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+        body.admin-open .chat-widget { right: 364px; }
         .chat-toggle { width: 60px; height: 60px; background: #1d1d1f; color: #fff; border: none; border-radius: 50%; font-size: 1.5rem; cursor: pointer; box-shadow: 0 8px 25px rgba(0,0,0,0.2); transition: all 0.3s ease; }
         .chat-toggle:hover { background: #c0392b; transform: scale(1.05) rotate(-5deg); }
         .chat-window {
@@ -318,6 +314,10 @@
         .status-dot.hidden { animation: disappearDot 1s forwards; }
         @keyframes disappearDot { 0% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(0); } }
 
+        @media (max-width: 1023px) {
+            body.admin-open .right-panel { margin-right: 0; }
+            body.admin-open .chat-widget { right: 24px; }
+        }
         @media (max-width: 900px) {
             body { overflow: auto; height: auto; }
             .layout { flex-direction: column; height: auto; }
@@ -345,7 +345,7 @@
                         </div>
                     </div>
                     <div class="header-titles">
-                        <h1><b>Вологда<span class="lightning"><i class="fas fa-bolt"></i></span></b> <span>— Душа Русского Севера</span></h1>
+                        <h1><b>Вологда</b> <span>— Душа Русского Севера</span></h1>
                     </div>
                 </div>
                 <p class="subtitle">Нажмите на карточку, чтобы раскрыть описание. Справа — интерактивная карта города.</p>
@@ -353,22 +353,19 @@
             <div class="attractions-list" id="attractionsList"></div>
             <div class="footer-note">
                 <i class="far fa-copyright"></i> Информация о музеях и контактах — из открытых источников
-                <span class="drum" title="тук-тук"><i class="fas fa-drum"></i></span>
             </div>
         </div>
 
         <div class="right-panel" id="rightPanel">
-            <div class="map-hint"><i class="fas fa-mouse"></i> Перетаскивайте карту · клик по метке — информация</div>
+            <div class="map-hint"><i class="fas fa-mouse-pointer"></i> Клик по метке — информация</div>
             <div id="map-container">
                 <div id="map-wrapper">
                     <img src="images/map-vologda.webp" alt="Карта Вологды" id="mapImage">
                     <!-- Метки добавляются через JS -->
                 </div>
                 <div class="map-controls">
-                    <!-- Зум убран, оставлен только индикатор масштаба -->
-                    <span style="font-size:0.75rem; color:#86868b;"><i class="fas fa-map"></i> Масштаб фиксирован</span>
+                    <span style="font-size:0.75rem; color:#86868b;"><i class="fas fa-map"></i> Статичная карта</span>
                 </div>
-                <div class="roll-hidden" title="рулон стекловаты"><i class="fas fa-scroll"></i></div>
                 <button class="admin-fab" id="adminFab" title="Админ-панель"><i class="fas fa-cog"></i></button>
             </div>
         </div>
@@ -402,7 +399,7 @@
                 <label>Телефон / контакт (необязательно)</label>
                 <input type="text" id="markerPhone" placeholder="8 (8172) ...">
             </div>
-            <button class="admin-btn" id="saveMarkerBtn">Сохранить метку</button>
+            <button class="admin-btn" id="saveMarkerBtn"><i class="fas fa-save"></i> Сохранить метку</button>
             <div class="admin-status" id="markerStatus"></div>
             <div class="admin-coords" id="markerCoords">Координаты: не выбраны</div>
 
@@ -410,6 +407,15 @@
                 <h3 style="font-size:0.9rem; margin-bottom:0.6rem;">Созданные метки</h3>
                 <div id="adminListItems"></div>
             </div>
+
+            <div class="admin-note">
+                <b>Как сделать метки видимыми для всех:</b><br>
+                1. Расставьте метки.<br>
+                2. Нажмите «Скачать markers.json».<br>
+                3. Замените файл <b>markers.json</b> в репозитории GitHub на скачанный.<br>
+                4. Закоммитьте изменения — GitHub Pages обновит сайт, и метки увидят все.
+            </div>
+            <button class="admin-btn secondary" id="downloadMarkersBtn" style="margin-top:0.8rem;"><i class="fas fa-download"></i> Скачать markers.json</button>
         </div>
     </div>
 
@@ -439,7 +445,7 @@
     <script>
         // ---------- Константы ----------
         const ADMIN_PASSWORD = 'admin';
-        const STORAGE_KEY = 'vologda_custom_markers';
+        const MARKERS_FILE = 'markers.json';
 
         // ---------- Данные о достопримечательностях ----------
         const attractions = [
@@ -596,53 +602,13 @@
         });
         modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) modalOverlay.classList.remove('active'); });
 
-        // ---------- Карта: только перетаскивание (без зума) ----------
+        // ---------- Карта: статичная, без перетаскивания ----------
         const mapWrapper = document.getElementById('map-wrapper');
         const mapImage = document.getElementById('mapImage');
         const mapContainer = document.getElementById('map-container');
 
-        let translateX = 0;
-        let translateY = 0;
-        let isDragging = false;
-        let startX, startY;
-
-        function updateMapTransform() {
-            mapWrapper.style.transform = `translate(${translateX}px, ${translateY}px)`;
-        }
-
-        mapContainer.addEventListener('mousedown', (e) => {
-            if (e.target.closest('.map-marker') || e.target.closest('.map-controls') || e.target.closest('.admin-fab')) return;
-            isDragging = true;
-            startX = e.clientX - translateX;
-            startY = e.clientY - translateY;
-            mapContainer.style.cursor = 'grabbing';
-        });
-
-        window.addEventListener('mousemove', (e) => {
-            if (!isDragging) return;
-            translateX = e.clientX - startX;
-            translateY = e.clientY - startY;
-            updateMapTransform();
-        });
-
-        window.addEventListener('mouseup', () => {
-            isDragging = false;
-            mapContainer.style.cursor = '';
-        });
-
         // ---------- Пользовательские метки ----------
         let customMarkers = []; // { id, name, desc, phone, x, y }
-
-        function loadCustomMarkers() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) customMarkers = JSON.parse(raw);
-            } catch (e) { customMarkers = []; }
-        }
-
-        function saveCustomMarkers() {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(customMarkers));
-        }
 
         function findAttractionByName(name) {
             return attractions.find(a => a.name.toLowerCase() === name.toLowerCase());
@@ -678,6 +644,22 @@
             });
         }
 
+        // Загрузка меток из markers.json
+        async function loadMarkersFromFile() {
+            try {
+                const resp = await fetch(MARKERS_FILE + '?t=' + Date.now(), { cache: 'no-store' });
+                if (resp.ok) {
+                    const data = await resp.json();
+                    if (Array.isArray(data)) {
+                        customMarkers = data;
+                        renderMarkers();
+                    }
+                }
+            } catch (e) {
+                console.warn('markers.json не найден или недоступен — используются пустые метки.', e);
+            }
+        }
+
         // ---------- Админ-панель ----------
         const adminFab = document.getElementById('adminFab');
         const adminPanel = document.getElementById('adminPanel');
@@ -694,15 +676,19 @@
         const markerStatus = document.getElementById('markerStatus');
         const markerCoords = document.getElementById('markerCoords');
         const adminListItems = document.getElementById('adminListItems');
+        const downloadMarkersBtn = document.getElementById('downloadMarkersBtn');
 
         let isAdmin = false;
         let pendingMarker = null;
 
         adminFab.addEventListener('click', () => {
+            const opening = !adminPanel.classList.contains('open');
             adminPanel.classList.toggle('open');
+            document.body.classList.toggle('admin-open', opening);
         });
         closeAdmin.addEventListener('click', () => {
             adminPanel.classList.remove('open');
+            document.body.classList.remove('admin-open');
             document.querySelectorAll('.pending-marker').forEach(el => el.remove());
             pendingMarker = null;
             markerCoords.textContent = 'Координаты: не выбраны';
@@ -762,7 +748,6 @@
                 y: pendingMarker.y
             };
             customMarkers.push(newMarker);
-            saveCustomMarkers();
             renderMarkers();
             renderAdminList();
 
@@ -771,7 +756,7 @@
             markerDesc.value = '';
             markerPhone.value = '';
             markerCoords.textContent = 'Координаты: не выбраны';
-            markerStatus.textContent = 'Метка сохранена!';
+            markerStatus.textContent = 'Метка сохранена локально! Не забудьте скачать markers.json и закоммитить его на GitHub.';
             markerStatus.className = 'admin-status ok';
             document.querySelectorAll('.pending-marker').forEach(el => el.remove());
         });
@@ -792,7 +777,6 @@
                 delBtn.addEventListener('click', () => {
                     if (confirm(`Удалить метку «${m.name}»?`)) {
                         customMarkers.splice(i, 1);
-                        saveCustomMarkers();
                         renderMarkers();
                         renderAdminList();
                     }
@@ -802,11 +786,23 @@
             });
         }
 
-        loadCustomMarkers();
+        downloadMarkersBtn.addEventListener('click', () => {
+            const blob = new Blob([JSON.stringify(customMarkers, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = MARKERS_FILE;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        });
+
+        // Загружаем метки из файла при старте
         if (mapImage.complete) {
-            renderMarkers();
+            loadMarkersFromFile();
         } else {
-            mapImage.addEventListener('load', renderMarkers);
+            mapImage.addEventListener('load', loadMarkersFromFile);
         }
 
         // ---------- Чат ----------
@@ -834,7 +830,6 @@
             addMessage(text, 'user');
             chatInput.value = '';
 
-            // Пасхалки
             if (text.includes('2')) {
                 setTimeout(() => addMessage('2', 'support'), 500);
                 return;
@@ -851,8 +846,6 @@
                 setTimeout(() => addMessage('⚡', 'support'), 500);
                 return;
             }
-
-            // Стандартный ответ
             setTimeout(() => addMessage('Пожалуйста, перезагрузите сайт.', 'support'), 500);
         }
 
