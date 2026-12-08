@@ -35,10 +35,6 @@
         @keyframes riseIn { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes softFade { from { opacity: 0; } to { opacity: 1; } }
         @keyframes drift { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
-        @keyframes pulseMarker {
-            0%,100% { box-shadow: 0 0 0 0 rgba(122,46,42,0.45); }
-            50% { box-shadow: 0 0 0 12px rgba(122,46,42,0); }
-        }
 
         .left-panel {
             width: 500px; min-width: 380px; height: 100vh; overflow-y: auto;
@@ -132,36 +128,10 @@
 
         .footer-note { margin-top: auto; padding: 1.5rem 0 0.6rem; border-top: 1px solid var(--line); font-size: 0.74rem; color: var(--ink-soft); text-align: center; font-family: system-ui, sans-serif; display: flex; align-items: center; justify-content: center; gap: 0.4rem; }
 
-        /* ===== СТАТИЧНАЯ КАРТА (как в самом начале) ===== */
+        /* ===== КАРТА ===== */
         .right-panel { flex: 1; height: 100vh; display: flex; flex-direction: column; background: var(--cream-2); position: relative; overflow: hidden; }
-        #map-container { flex: 1; width: 100%; position: relative; overflow: hidden; }
-        #map-wrapper { position: absolute; inset: 0; }
-        #map-wrapper img {
-            width: 100%; height: 100%; object-fit: cover; display: block;
-            user-select: none; -webkit-user-drag: none; pointer-events: none;
-        }
-        .map-marker {
-            position: absolute; width: 28px; height: 28px;
-            border-radius: 50%; background: var(--wine); border: 2px solid #fff;
-            box-shadow: 0 2px 8px rgba(43,38,34,0.3);
-            cursor: pointer; display: flex; align-items: center; justify-content: center;
-            font-size: 11px; font-weight: 700; color: #fff;
-            font-family: system-ui, sans-serif;
-            transition: transform 0.25s var(--ease), background 0.25s var(--ease);
-            z-index: 5; transform: translate(-50%, -50%);
-        }
-        .map-marker:hover { background: #a8544e; transform: translate(-50%, -50%) scale(1.2); }
-        .map-marker.active { animation: pulseMarker 1.6s ease infinite; background: var(--gold); }
-        .map-marker::after {
-            content: attr(data-name);
-            position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%);
-            margin-bottom: 6px; padding: 4px 10px; background: var(--ink); color: #fff;
-            font-size: 11px; border-radius: 6px; white-space: nowrap;
-            opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
-            font-weight: 500;
-        }
-        .map-marker:hover::after { opacity: 1; }
-
+        #map-container { flex: 1; width: 100%; position: relative; }
+        #map { position: absolute; inset: 0; }
         .map-hint {
             position: absolute; top: 18px; left: 50%; transform: translateX(-50%);
             background: rgba(255,253,250,0.92); backdrop-filter: blur(6px);
@@ -260,7 +230,7 @@
                         <h1><b>Вологда</b> <span>— тихий путеводитель</span></h1>
                     </div>
                 </div>
-                <p class="subtitle">Девять мест, которые стоит увидеть. Нажмите на карточку — раскроется история. Кнопка «Показать на карте» подсветит метку справа.</p>
+                <p class="subtitle">Девять мест, которые стоит увидеть. Нажмите на карточку — раскроется история. Кнопка «Показать на карте» подсветит объект справа.</p>
             </header>
             <div class="attractions-list" id="attractionsList"></div>
             <div class="footer-note"><i class="far fa-copyright"></i> Информация из открытых источников · Вологда, 2027</div>
@@ -268,10 +238,7 @@
         <div class="right-panel">
             <div class="map-hint"><i class="fas fa-map-pin"></i> Клик по метке — информация об объекте</div>
             <div id="map-container">
-                <div id="map-wrapper">
-                    <img src="images/map-vologda.webp" alt="Карта Вологды" id="mapImage">
-                    <!-- Метки добавляются через JS -->
-                </div>
+                <div id="map"></div>
             </div>
         </div>
     </div>
@@ -322,54 +289,52 @@
         </div>
     </div>
 
+    <script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU&apikey=ВАШ_API_КЛЮЧ" type="text/javascript"></script>
     <script>
         const ADMIN_PASSWORD = 'admin';
 
-        // Метки в процентах — из первого markers.json
         const attractions = [
-            { name: 'Вологодский кремль', address: 'ул. Сергея Орлова, 15', phone: '8 (8172) 72-25-11', age: '0+', desc: 'Историко-архитектурный ансамбль, заложенный как крепость в 1567 году по приказу Ивана Грозного.', history: 'Вологодский кремль был заложен в 1565–1567 годах по указу Ивана Грозного. До наших дней сохранились Софийский собор и комплекс Архиерейского двора.', image: 'images/kremlin.jpe', x: 53.77358490566038, y: 34.0625 },
-            { name: 'Софийский собор', address: 'Кремлёвская площадь, 3', phone: '8 (8172) 72-25-11', age: '0+', desc: 'Древнейшее сохранившееся каменное сооружение Вологды (1568–1570).', history: 'Софийский собор построен в 1568–1570 годах по распоряжению Ивана Грозного. Внутри сохранились уникальные фрески 1686–1688 годов.', image: 'images/sofia.jpe', x: 54.90566037735849, y: 32.1875 },
-            { name: 'Музей кружева', address: 'Кремлёвская площадь, 12', phone: '8 (8172) 72-16-56', age: '6+', desc: 'Посвящён знаменитому вологодскому кружеву. Промысел возник в XIX веке.', history: 'Музей кружева открылся в 2010 году в здании начала XIX века. Экспозиция рассказывает об истории вологодского кружева.', image: 'images/lace.jpe', x: 57.16981132075472, y: 34.375 },
-            { name: 'Дом Засецких', address: 'ул. Ленинградская, 12', phone: '—', age: '12+', desc: 'Старейшее сохранившееся деревянное здание Вологды (1790-е).', history: 'Дом Засецких — один из лучших образцов деревянного зодчества Вологды. Построен в конце XVIII века.', image: 'images/zasetsky.jpe', x: 44.81132075471698, y: 28.229166666666668 },
-            { name: 'Музей «Вологодская ссылка»', address: 'ул. М. Ульяновой, 33', phone: '8 (8172) 56-21-07', age: '12+', desc: 'Здесь в 1911–1912 годах жил И. В. Сталин в ссылке.', history: 'Музей открылся в 2006 году. Экспозиция рассказывает о ссыльных: Сталине, Бердяеве, Луначарском.', image: 'images/exile.jpe', x: 55.943396226415096, y: 50.10416666666667 },
-            { name: 'Дом Петра I', address: 'Советский проспект, 47', phone: '8 (8172) 75-27-59', age: '6+', desc: 'Пётр I останавливался здесь пять раз. Первый музей Вологды.', history: 'Дом Петра I — памятник архитектуры XVII века. В 1872 году в здании был основан первый музей города.', image: 'images/peter.jpe', x: 87.54716981132076, y: 65.10416666666666 },
-            { name: 'Памятник 800-летию Вологды', address: 'Кремлёвская площадь', phone: '—', age: '0+', desc: 'Стела в честь 800-летия основания города, установленная в 1947 году.', history: 'Обелиск был торжественно открыт в 1947 году на Кремлёвской площади.', image: 'images/obelisk.webp', x: 47.83018867924528, y: 22.8125 },
-            { name: 'Музей «Мир забытых вещей»', address: 'ул. Ленинградская, 6', phone: '8 (8172) 21-14-17', age: '6+', desc: 'Музей быта вологжан до революции.', history: 'Первый этаж рассказывает о быте жителей Вологды до революции.', image: 'images/mir-veshchey.jpg', x: 44.056603773584904, y: 30 },
-            { name: 'Памятник К. Н. Батюшкову', address: 'Кремлёвская площадь', phone: '—', age: '0+', desc: 'Памятник поэту, предшественнику Пушкина. Установлен в 1987 году.', history: 'Памятник Константину Батюшкову установлен в 1987 году к 200-летию со дня рождения поэта.', image: 'images/batyushkov.jpg', x: 57.54716981132076, y: 32.395833333333336 }
+            { name: 'Вологодский кремль', address: 'ул. Сергея Орлова, 15', phone: '8 (8172) 72-25-11', age: '0+', desc: 'Историко-архитектурный ансамбль, заложенный как крепость в 1567 году по приказу Ивана Грозного.', history: 'Вологодский кремль был заложен в 1565–1567 годах по указу Ивана Грозного. До наших дней сохранились Софийский собор и комплекс Архиерейского двора.', image: 'images/kremlin.jpe', coords: [59.223778, 39.883053] },
+            { name: 'Софийский собор', address: 'Кремлёвская площадь, 3', phone: '8 (8172) 72-25-11', age: '0+', desc: 'Древнейшее сохранившееся каменное сооружение Вологды (1568–1570).', history: 'Софийский собор построен в 1568–1570 годах по распоряжению Ивана Грозного. Внутри сохранились уникальные фрески 1686–1688 годов.', image: 'images/sofia.jpe', coords: [59.224444, 39.882500] },
+            { name: 'Музей кружева', address: 'Кремлёвская площадь, 12', phone: '8 (8172) 72-16-56', age: '6+', desc: 'Посвящён знаменитому вологодскому кружеву. Промысел возник в XIX веке.', history: 'Музей кружева открылся в 2010 году в здании начала XIX века. Экспозиция рассказывает об истории вологодского кружева.', image: 'images/lace.jpe', coords: [59.223886, 39.884770] },
+            { name: 'Дом Засецких', address: 'ул. Ленинградская, 12', phone: '—', age: '12+', desc: 'Старейшее сохранившееся деревянное здание Вологды (1790-е).', history: 'Дом Засецких — один из лучших образцов деревянного зодчества Вологды. Построен в конце XVIII века.', image: 'images/zasetsky.jpe', coords: [59.223908, 39.876353] },
+            { name: 'Музей «Вологодская ссылка»', address: 'ул. М. Ульяновой, 33', phone: '8 (8172) 56-21-07', age: '12+', desc: 'Здесь в 1911–1912 годах жил И. В. Сталин в ссылке.', history: 'Музей открылся в 2006 году. Экспозиция рассказывает о ссыльных: Сталине, Бердяеве, Луначарском.', image: 'images/exile.jpe', coords: [59.215808, 39.884419] },
+            { name: 'Дом Петра I', address: 'Советский проспект, 47', phone: '8 (8172) 75-27-59', age: '6+', desc: 'Пётр I останавливался здесь пять раз. Первый музей Вологды.', history: 'Дом Петра I — памятник архитектуры XVII века. В 1872 году в здании был основан первый музей города.', image: 'images/peter.jpe', coords: [59.209958, 39.908169] },
+            { name: 'Памятник 800-летию Вологды', address: 'Кремлёвская площадь', phone: '—', age: '0+', desc: 'Стела в честь 800-летия основания города, установленная в 1947 году.', history: 'Обелиск был торжественно открыт в 1947 году на Кремлёвской площади.', image: 'images/obelisk.webp', coords: [59.229176, 39.874865] },
+            { name: 'Музей «Мир забытых вещей»', address: 'ул. Ленинградская, 6', phone: '8 (8172) 21-14-17', age: '6+', desc: 'Музей быта вологжан до революции.', history: 'Первый этаж рассказывает о быте жителей Вологды до революции.', image: 'images/mir-veshchey.jpg', coords: [59.224767, 39.877083] },
+            { name: 'Памятник К. Н. Батюшкову', address: 'Кремлёвская площадь', phone: '—', age: '0+', desc: 'Памятник поэту, предшественнику Пушкина. Установлен в 1987 году.', history: 'Памятник Константину Батюшкову установлен в 1987 году к 200-летию со дня рождения поэта.', image: 'images/batyushkov.jpg', coords: [59.224711, 39.883986] }
         ];
 
         const list = document.getElementById('attractionsList');
         const modalOverlay = document.getElementById('modalOverlay');
         const modalContent = document.getElementById('modalContent');
-        const mapWrapper = document.getElementById('map-wrapper');
 
-        let markerEls = [];
+        let map = null;
+        let placemarks = [];
 
-        // Рендер меток на статичной карте
-        function renderMarkers() {
-            document.querySelectorAll('.map-marker').forEach(el => el.remove());
-            markerEls = [];
-            attractions.forEach((attr, i) => {
-                const marker = document.createElement('div');
-                marker.className = 'map-marker';
-                marker.textContent = i + 1;
-                marker.dataset.name = attr.name;
-                marker.style.left = attr.x + '%';
-                marker.style.top = attr.y + '%';
-                marker.addEventListener('click', () => openInfo(attr));
-                mapWrapper.appendChild(marker);
-                markerEls.push(marker);
+        ymaps.ready(() => {
+            map = new ymaps.Map('map', {
+                center: [59.2215, 39.8860],
+                zoom: 13,
+                controls: ['zoomControl', 'fullscreenControl', 'geolocationControl']
             });
-        }
-        renderMarkers();
 
-        function highlightMarker(index) {
-            markerEls.forEach((el, i) => el.classList.toggle('active', i === index));
-            if (markerEls[index]) {
-                markerEls[index].classList.add('active');
-                setTimeout(() => markerEls[index].classList.remove('active'), 4000);
-            }
-        }
+            attractions.forEach((attr, i) => {
+                const pm = new ymaps.Placemark(attr.coords, {
+                    balloonContentHeader: `<b>${attr.name}</b>`,
+                    balloonContentBody: `${attr.desc}<br><small>${attr.address}</small><br><b>Возраст: ${attr.age}</b>`,
+                    hintContent: attr.name
+                }, { preset: 'islands#redIcon' });
+
+                pm.events.add('click', () => {
+                    map.setCenter(attr.coords, 15, { duration: 400 });
+                    pm.balloon.open();
+                });
+
+                map.geoObjects.add(pm);
+                placemarks.push(pm);
+            });
+        });
 
         attractions.forEach((attr, i) => {
             const block = document.createElement('div');
@@ -400,32 +365,13 @@
 
             block.querySelector('.block-header').addEventListener('click', () => block.classList.toggle('open'));
             block.querySelector('.order-btn').addEventListener('click', (e) => { e.stopPropagation(); openModal(attractions[i]); });
-            block.querySelector('.map-btn').addEventListener('click', (e) => { e.stopPropagation(); highlightMarker(i); });
+            block.querySelector('.map-btn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (!map) { alert('Карта ещё загружается. Подождите пару секунд.'); return; }
+                map.setCenter(attr.coords, 16, { duration: 500 });
+                placemarks[i].balloon.open();
+            });
         });
-
-        function openInfo(attr) {
-            modalContent.innerHTML = `
-                <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
-                <h2>${attr.name}</h2>
-                <div class="age-badge"><i class="fas fa-child"></i> Рекомендуемый возраст: ${attr.age}</div>
-                <div class="modal-section">
-                    <h3><i class="fas fa-info-circle"></i> Описание</h3>
-                    <p>${attr.desc}</p>
-                </div>
-                <div class="modal-section">
-                    <h3><i class="fas fa-history"></i> История</h3>
-                    <p>${attr.history}</p>
-                </div>
-                <div class="modal-section">
-                    <h3><i class="fas fa-address-book"></i> Контакты</h3>
-                    <div class="modal-contact">
-                        <div><i class="fas fa-phone-alt"></i> ${attr.phone}</div>
-                        <div><i class="fas fa-location-dot"></i> ${attr.address}</div>
-                    </div>
-                </div>`;
-            modalOverlay.classList.add('active');
-            document.getElementById('modalClose').addEventListener('click', () => modalOverlay.classList.remove('active'));
-        }
 
         function openModal(attr) {
             modalContent.innerHTML = `
