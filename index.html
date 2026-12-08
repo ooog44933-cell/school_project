@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Вологда — тихий путеводитель</title>
+    <title>Вологда — Душа Русского Севера</title>
     <meta name="theme-color" content="#7a2e2a">
     <link rel="icon" type="image/png" href="images/favicon.png">
     <link rel="apple-touch-icon" href="images/favicon.png">
@@ -35,9 +35,13 @@
         @keyframes riseIn { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes softFade { from { opacity: 0; } to { opacity: 1; } }
         @keyframes drift { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+        @keyframes pulseMarker {
+            0%,100% { box-shadow: 0 0 0 0 rgba(122,46,42,0.45); }
+            50% { box-shadow: 0 0 0 12px rgba(122,46,42,0); }
+        }
 
         .left-panel {
-            width: 500px; min-width: 380px; height: 100vh; overflow-y: auto;
+            width: 520px; min-width: 400px; height: 100vh; overflow-y: auto;
             padding: 2rem 1.4rem 1.2rem 1.8rem; background: var(--cream);
             display: flex; flex-direction: column;
         }
@@ -70,7 +74,7 @@
         .attraction-block {
             background: var(--paper); border-radius: 20px; overflow: hidden;
             box-shadow: var(--shadow-1); border: 1px solid var(--line);
-            position: relative; display: flex;
+            position: relative; display: flex; flex-direction: column;
             animation: riseIn 0.7s var(--ease) forwards; opacity: 0;
             transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
         }
@@ -89,14 +93,17 @@
             background: linear-gradient(180deg, var(--wine), var(--gold));
             position: absolute; left: 0; top: 0; opacity: 0.35;
             transition: opacity 0.5s var(--ease), width 0.5s var(--ease);
+            z-index: 2;
         }
         .attraction-block:hover { transform: translateY(-3px); box-shadow: var(--shadow-2); }
         .attraction-block:hover::before { opacity: 1; width: 4px; }
 
-        .block-content { width: 100%; padding-left: 3px; }
-        .block-header { display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.1rem 1rem 1.1rem; cursor: pointer; }
+        .block-header {
+            display: flex; align-items: center; gap: 1rem;
+            padding: 1.1rem 1.1rem 1rem 1.2rem;
+        }
         .block-image {
-            width: 88px; height: 70px; border-radius: 12px; flex-shrink: 0;
+            width: 90px; height: 72px; border-radius: 12px; flex-shrink: 0;
             background: var(--cream-2); display: flex; align-items: center; justify-content: center;
             color: var(--gold); font-size: 1.6rem; overflow: hidden;
             transition: transform 0.5s var(--ease);
@@ -106,14 +113,29 @@
         .block-title { flex: 1; min-width: 0; }
         .block-title h2 { font-size: 1.08rem; font-weight: 700; margin-bottom: 0.2rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .block-rating-mini { display: flex; align-items: center; gap: 0.35rem; font-size: 0.78rem; color: var(--ink-soft); font-family: system-ui, sans-serif; }
+        .block-rating-mini i { color: var(--wine); }
 
-        .block-details { max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.6s var(--ease), opacity 0.5s var(--ease), padding 0.4s var(--ease); padding: 0 1.2rem; }
-        .attraction-block.open .block-details { max-height: 900px; opacity: 1; padding: 0 1.2rem 1.2rem; }
-        .block-details p { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.7; margin-bottom: 0.9rem; border-top: 1px solid var(--line); padding-top: 1rem; font-family: system-ui, sans-serif; }
-        .block-contact { font-size: 0.82rem; color: var(--ink-soft); margin-bottom: 0.7rem; display: flex; flex-direction: column; gap: 0.4rem; font-family: system-ui, sans-serif; }
-        .block-contact i { color: var(--wine); width: 16px; }
-        .age-badge { display: inline-flex; align-items: center; gap: 0.35rem; background: rgba(122,46,42,0.08); color: var(--wine); font-size: 0.74rem; padding: 0.28rem 0.75rem; border-radius: 20px; margin-bottom: 0.9rem; font-weight: 600; font-family: system-ui, sans-serif; }
-        .btn-group { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+        /* Мини-инфо под заголовком: возраст, адрес, телефон */
+        .block-meta {
+            display: flex; flex-wrap: wrap; gap: 0.5rem 1rem;
+            padding: 0 1.2rem 0.8rem; margin-top: -0.3rem;
+            font-size: 0.78rem; color: var(--ink-soft);
+            font-family: system-ui, sans-serif;
+        }
+        .block-meta span { display: inline-flex; align-items: center; gap: 0.3rem; }
+        .block-meta i { color: var(--wine); font-size: 0.8rem; }
+        .age-badge {
+            display: inline-flex; align-items: center; gap: 0.35rem;
+            background: rgba(122,46,42,0.08); color: var(--wine);
+            font-size: 0.74rem; padding: 0.22rem 0.65rem; border-radius: 20px;
+            font-weight: 600; font-family: system-ui, sans-serif;
+        }
+
+        /* Кнопки под карточкой */
+        .block-actions {
+            display: flex; gap: 0.6rem; flex-wrap: wrap;
+            padding: 0 1.2rem 1.1rem;
+        }
         .btn {
             border: none; padding: 0.6rem 1.2rem; border-radius: 40px;
             font-size: 0.8rem; font-weight: 600; cursor: pointer;
@@ -125,6 +147,13 @@
         .btn-wine:hover { background: #61221f; transform: translateY(-2px); box-shadow: 0 10px 24px rgba(122,46,42,0.30); }
         .btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
         .btn-ghost:hover { border-color: var(--wine); color: var(--wine); transform: translateY(-2px); }
+
+        /* Появляющиеся кнопки после "Показать на карте" */
+        .map-actions {
+            display: none; gap: 0.6rem; flex-wrap: wrap;
+            padding: 0 1.2rem 1.1rem; animation: riseIn 0.4s var(--ease);
+        }
+        .map-actions.open { display: flex; }
 
         .footer-note { margin-top: auto; padding: 1.5rem 0 0.6rem; border-top: 1px solid var(--line); font-size: 0.74rem; color: var(--ink-soft); text-align: center; font-family: system-ui, sans-serif; display: flex; align-items: center; justify-content: center; gap: 0.4rem; }
 
@@ -141,20 +170,59 @@
             font-family: system-ui, sans-serif; animation: softFade 1.2s var(--ease) 0.6s both;
         }
 
-        /* ===== МОДАЛКА ===== */
-        .modal-overlay { position: fixed; inset: 0; background: rgba(43,38,34,0.55); backdrop-filter: blur(6px); z-index: 10000; display: none; align-items: center; justify-content: center; padding: 1rem; }
+        /* ===== МОДАЛКА ПОДРОБНЕЕ ===== */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(43,38,34,0.6); backdrop-filter: blur(6px); z-index: 10000; display: none; align-items: center; justify-content: center; padding: 1rem; }
         .modal-overlay.active { display: flex; animation: softFade 0.35s var(--ease); }
-        .modal { background: var(--paper); border-radius: 26px; max-width: 560px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 2.2rem; position: relative; border-top: 4px solid var(--wine); box-shadow: var(--shadow-2); animation: riseIn 0.5s var(--ease); }
-        .modal-close { position: absolute; top: 1.2rem; right: 1.2rem; background: var(--paper); border: 1.5px solid var(--line); width: 38px; height: 38px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; color: var(--ink); display: flex; align-items: center; justify-content: center; transition: all 0.4s var(--ease); }
+        .modal {
+            background: var(--paper); border-radius: 26px;
+            max-width: 720px; width: 100%; max-height: 92vh; overflow-y: auto;
+            padding: 2.4rem 2.4rem 2rem; position: relative;
+            border-top: 4px solid var(--wine); box-shadow: var(--shadow-2);
+            animation: riseIn 0.5s var(--ease);
+        }
+        .modal-close { position: absolute; top: 1.2rem; right: 1.2rem; background: var(--paper); border: 1.5px solid var(--line); width: 38px; height: 38px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; color: var(--ink); display: flex; align-items: center; justify-content: center; transition: all 0.4s var(--ease); z-index: 10; }
         .modal-close:hover { background: var(--wine); color: #fff; border-color: var(--wine); transform: rotate(90deg); }
-        .modal h2 { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.4rem; padding-right: 2.5rem; }
-        .modal-section { margin-bottom: 1.4rem; }
-        .modal-section h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.45rem; display: flex; align-items: center; gap: 0.5rem; }
-        .modal-section h3 i { color: var(--wine); font-size: 0.85rem; }
-        .modal-section p { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.75; font-family: system-ui, sans-serif; }
-        .modal-contact { background: var(--cream); border-radius: 14px; padding: 1rem 1.2rem; font-size: 0.88rem; line-height: 1.9; color: var(--ink-soft); font-family: system-ui, sans-serif; }
-        .modal-contact i { color: var(--wine); width: 20px; }
 
+        .story-hero {
+            position: relative; display: flex; align-items: center;
+            margin-bottom: 1.4rem; gap: 1rem;
+        }
+        .story-hero img {
+            width: 140px; height: 170px; object-fit: contain;
+            flex-shrink: 0;
+            /* Растворение краёв */
+            -webkit-mask-image: radial-gradient(ellipse 90% 90% at 50% 50%, #000 60%, transparent 100%);
+            mask-image: radial-gradient(ellipse 90% 90% at 50% 50%, #000 60%, transparent 100%);
+            filter: sepia(0.15) contrast(1.05);
+            transition: transform 0.6s var(--ease);
+        }
+        .story-hero img:hover { transform: scale(1.03); }
+        .story-hero-text h2 { font-size: 1.6rem; font-weight: 700; margin-bottom: 0.3rem; line-height: 1.2; }
+        .story-hero-text .story-sub { font-size: 0.82rem; color: var(--ink-soft); font-family: system-ui, sans-serif; font-style: italic; }
+
+        .story-body {
+            font-family: 'Georgia', serif;
+            font-size: 0.98rem; color: var(--ink);
+            line-height: 1.85;
+            text-align: justify;
+        }
+        .story-body p { margin-bottom: 0.9rem; }
+        .story-body p:first-of-type::first-letter {
+            float: left; font-size: 3.2rem; line-height: 0.9;
+            padding: 0.15rem 0.5rem 0 0; color: var(--wine);
+            font-weight: 700; font-family: 'Georgia', serif;
+        }
+
+        .story-contact {
+            margin-top: 1.4rem; padding: 1rem 1.2rem;
+            background: var(--cream); border-radius: 14px;
+            font-size: 0.88rem; line-height: 1.9; color: var(--ink-soft);
+            font-family: system-ui, sans-serif;
+        }
+        .story-contact i { color: var(--wine); width: 20px; }
+        .story-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1.4rem; }
+
+        /* ===== ФОРМА ЗАЯВКИ ===== */
         .booking-form { display: flex; flex-direction: column; gap: 0.7rem; font-family: system-ui, sans-serif; }
         .booking-form label { font-size: 0.78rem; color: var(--ink-soft); font-weight: 600; }
         .booking-form input, .booking-form select { padding: 0.6rem 0.8rem; border: 1px solid var(--line); border-radius: 10px; font-size: 0.88rem; font-family: inherit; outline: none; background: var(--cream); color: var(--ink); transition: border 0.3s; }
@@ -209,9 +277,10 @@
             .layout { flex-direction: column; height: auto; }
             .left-panel { width: 100%; height: auto; overflow: visible; order: 2; padding: 1.2rem; }
             .right-panel { height: 58vh; min-height: 340px; order: 1; }
-            .attraction-block.open .block-details { max-height: 1000px; }
             .chat-window { width: calc(100vw - 32px); right: -8px; }
             .admin-panel { width: 100%; max-width: 320px; }
+            .story-hero { flex-direction: column; align-items: flex-start; }
+            .story-hero img { width: 120px; height: 140px; }
         }
     </style>
 </head>
@@ -227,10 +296,10 @@
                         </div>
                     </div>
                     <div class="header-titles">
-                        <h1><b>Вологда</b> <span>— тихий путеводитель</span></h1>
+                        <h1><b>Вологда</b> <span>— Душа Русского Севера</span></h1>
                     </div>
                 </div>
-                <p class="subtitle">Девять мест, которые стоит увидеть. Нажмите на карточку — раскроется история. Кнопка «Показать на карте» подсветит объект справа.</p>
+                <p class="subtitle">Девять мест, которые стоит увидеть. Нажмите «Подробнее» — и откроется история места, как страница книги. «Показать на карте» подсветит объект справа и предложит позвонить или оставить заявку.</p>
             </header>
             <div class="attractions-list" id="attractionsList"></div>
             <div class="footer-note"><i class="far fa-copyright"></i> Информация из открытых источников · Вологда, 2027</div>
@@ -294,15 +363,105 @@
         const ADMIN_PASSWORD = 'admin';
 
         const attractions = [
-            { name: 'Вологодский кремль', address: 'ул. Сергея Орлова, 15', phone: '8 (8172) 72-25-11', age: '0+', desc: 'Историко-архитектурный ансамбль, заложенный как крепость в 1567 году по приказу Ивана Грозного.', history: 'Вологодский кремль был заложен в 1565–1567 годах по указу Ивана Грозного. До наших дней сохранились Софийский собор и комплекс Архиерейского двора.', image: 'images/kremlin.jpe', coords: [59.223778, 39.883053] },
-            { name: 'Софийский собор', address: 'Кремлёвская площадь, 3', phone: '8 (8172) 72-25-11', age: '0+', desc: 'Древнейшее сохранившееся каменное сооружение Вологды (1568–1570).', history: 'Софийский собор построен в 1568–1570 годах по распоряжению Ивана Грозного. Внутри сохранились уникальные фрески 1686–1688 годов.', image: 'images/sofia.jpe', coords: [59.224444, 39.882500] },
-            { name: 'Музей кружева', address: 'Кремлёвская площадь, 12', phone: '8 (8172) 72-16-56', age: '6+', desc: 'Посвящён знаменитому вологодскому кружеву. Промысел возник в XIX веке.', history: 'Музей кружева открылся в 2010 году в здании начала XIX века. Экспозиция рассказывает об истории вологодского кружева.', image: 'images/lace.jpe', coords: [59.223886, 39.884770] },
-            { name: 'Дом Засецких', address: 'ул. Ленинградская, 12', phone: '—', age: '12+', desc: 'Старейшее сохранившееся деревянное здание Вологды (1790-е).', history: 'Дом Засецких — один из лучших образцов деревянного зодчества Вологды. Построен в конце XVIII века.', image: 'images/zasetsky.jpe', coords: [59.223908, 39.876353] },
-            { name: 'Музей «Вологодская ссылка»', address: 'ул. М. Ульяновой, 33', phone: '8 (8172) 56-21-07', age: '12+', desc: 'Здесь в 1911–1912 годах жил И. В. Сталин в ссылке.', history: 'Музей открылся в 2006 году. Экспозиция рассказывает о ссыльных: Сталине, Бердяеве, Луначарском.', image: 'images/exile.jpe', coords: [59.215808, 39.884419] },
-            { name: 'Дом Петра I', address: 'Советский проспект, 47', phone: '8 (8172) 75-27-59', age: '6+', desc: 'Пётр I останавливался здесь пять раз. Первый музей Вологды.', history: 'Дом Петра I — памятник архитектуры XVII века. В 1872 году в здании был основан первый музей города.', image: 'images/peter.jpe', coords: [59.209958, 39.908169] },
-            { name: 'Памятник 800-летию Вологды', address: 'Кремлёвская площадь', phone: '—', age: '0+', desc: 'Стела в честь 800-летия основания города, установленная в 1947 году.', history: 'Обелиск был торжественно открыт в 1947 году на Кремлёвской площади.', image: 'images/obelisk.webp', coords: [59.229176, 39.874865] },
-            { name: 'Музей «Мир забытых вещей»', address: 'ул. Ленинградская, 6', phone: '8 (8172) 21-14-17', age: '6+', desc: 'Музей быта вологжан до революции.', history: 'Первый этаж рассказывает о быте жителей Вологды до революции.', image: 'images/mir-veshchey.jpg', coords: [59.224767, 39.877083] },
-            { name: 'Памятник К. Н. Батюшкову', address: 'Кремлёвская площадь', phone: '—', age: '0+', desc: 'Памятник поэту, предшественнику Пушкина. Установлен в 1987 году.', history: 'Памятник Константину Батюшкову установлен в 1987 году к 200-летию со дня рождения поэта.', image: 'images/batyushkov.jpg', coords: [59.224711, 39.883986] }
+            {
+                name: 'Вологодский кремль',
+                address: 'ул. Сергея Орлова, 15',
+                phone: '8 (8172) 72-25-11',
+                age: '0+',
+                desc: 'Историко-архитектурный ансамбль, заложенный как крепость в 1567 году по приказу Ивана Грозного.',
+                history: 'Вологодский кремль был заложен в 1565–1567 годах по указу Ивана Грозного. Царь выбрал Вологду не случайно: город стоял на перекрёстке водных путей, связывавших Москву с Белым морем и Европой. Кремль должен был стать не просто крепостью, а северной резиденцией государя. Однако строительство остановилось — по одной из версий, после того как на Ивана Грозного упал кусок извести со свода строящегося Софийского собора, и царь в гневе покинул город. До наших дней дошли Софийский собор, колокольня и комплекс Архиерейского двора XVII века. Сегодня здесь располагается Вологодский государственный музей-заповедник с богатейшей коллекцией древнерусских икон и деревянной скульптуры.',
+                personImage: 'images/ivan_grozny.png',
+                image: 'images/kremlin.jpe',
+                coords: [59.223778, 39.883053]
+            },
+            {
+                name: 'Софийский собор',
+                address: 'Кремлёвская площадь, 3',
+                phone: '8 (8172) 72-25-11',
+                age: '0+',
+                desc: 'Древнейшее сохранившееся каменное сооружение Вологды (1568–1570).',
+                history: 'Софийский собор построен в 1568–1570 годах по распоряжению Ивана Грозного как главный храм города. Царь лично следил за строительством и, по преданию, сам выбрал место для собора. Внутри сохранились уникальные фрески 1686–1688 годов — одно из лучших собраний монументальной живописи XVII века на Русском Севере. Собор пережил пожары, перестройки и годы забвения, но остался главным символом Вологды. Сегодня это действующий храм и часть Вологодского музея-заповедника.',
+                personImage: 'images/sobor_ivan.png',
+                image: 'images/sofia.jpe',
+                coords: [59.224444, 39.882500]
+            },
+            {
+                name: 'Музей кружева',
+                address: 'Кремлёвская площадь, 12',
+                phone: '8 (8172) 72-16-56',
+                age: '6+',
+                desc: 'Посвящён знаменитому вологодскому кружеву. Промысел возник в XIX веке.',
+                history: 'Музей кружева открылся в 2010 году в здании начала XIX века. Вологодское кружево — один из самых узнаваемых народных промыслов России. Его особенность — плотный «фон» из плетёных узоров и крупные растительные мотивы. Промысел возник в XIX веке, когда местные мастерицы начали плести кружева на продажу. К началу XX века в Вологодской губернии кружевом занимались тысячи женщин. В коллекции музея — более 800 предметов: от европейского золотного кружева XVII–XVIII веков до масштабных панно вологодских мастериц XX века.',
+                personImage: 'images/lace_master.jpg',
+                image: 'images/lace.jpe',
+                coords: [59.223886, 39.884770]
+            },
+            {
+                name: 'Дом Засецких',
+                address: 'ул. Ленинградская, 12',
+                phone: '—',
+                age: '12+',
+                desc: 'Старейшее сохранившееся деревянное здание Вологды (1790-е).',
+                history: 'Дом Засецких — один из лучших образцов деревянного зодчества Вологды. Построен в конце XVIII века для купеческой семьи Засецких. Это редкий пример городского деревянного особняка, сохранившегося до наших дней почти в первозданном виде. Дом украшен резными наличниками и классическим портиком. Сегодня это объект культурного наследия федерального значения, реставрация которого продолжается.',
+                personImage: 'images/zasetsky_merchant.jpg',
+                image: 'images/zasetsky.jpe',
+                coords: [59.223908, 39.876353]
+            },
+            {
+                name: 'Музей «Вологодская ссылка»',
+                address: 'ул. М. Ульяновой, 33',
+                phone: '8 (8172) 56-21-07',
+                age: '12+',
+                desc: 'Здесь в 1911–1912 годах жил И. В. Сталин в ссылке.',
+                history: 'Музей открылся в 2006 году в деревянном доме начала XX века. Вологодский край с XV века служил местом ссылки для многих известных исторических деятелей — церковных иерархов, революционеров, писателей. Здесь в 1911–1912 годах отбывал ссылку И. В. Сталин. Экспозиция рассказывает о судьбах ссыльных: Сталине, философе Николае Бердяеве, революционере Анатолии Луначарском и других.',
+                personImage: 'images/exile_stalin.jpg',
+                image: 'images/exile.jpe',
+                coords: [59.215808, 39.884419]
+            },
+            {
+                name: 'Дом Петра I',
+                address: 'Советский проспект, 47',
+                phone: '8 (8172) 75-27-59',
+                age: '6+',
+                desc: 'Пётр I останавливался здесь пять раз. Первый музей Вологды.',
+                history: 'Дом Петра I — памятник архитектуры XVII века. Пётр I останавливался здесь пять раз во время своих приездов в Вологду. В 1872 году в здании был основан первый музей города. Сегодня в экспозиции — личные вещи императора, предметы быта XVII–XVIII веков, а также материалы о пребывании Петра в Вологде.',
+                personImage: 'images/peter_first.jpg',
+                image: 'images/peter.jpe',
+                coords: [59.209958, 39.908169]
+            },
+            {
+                name: 'Памятник 800-летию Вологды',
+                address: 'Кремлёвская площадь',
+                phone: '—',
+                age: '0+',
+                desc: 'Стела в честь 800-летия основания города, установленная в 1947 году.',
+                history: 'Обелиск в честь 800-летия Вологды был торжественно открыт в 1947 году на Кремлёвской площади. Монумент представляет собой высокую стелу с двуглавым орлом на вершине. Он установлен на месте древней Ленивой площадки, где, по преданию, в 1147 году было основано поселение, ставшее later Вологдой. Памятник — один из символов города и популярное место встреч вологжан.',
+                personImage: 'images/obelisk_founder.jpg',
+                image: 'images/obelisk.webp',
+                coords: [59.229176, 39.874865]
+            },
+            {
+                name: 'Музей «Мир забытых вещей»',
+                address: 'ул. Ленинградская, 6',
+                phone: '8 (8172) 21-14-17',
+                age: '6+',
+                desc: 'Музей быта вологжан до революции.',
+                history: 'Музей «Мир забытых вещей» расположен в деревянном особняке и рассказывает о жизни вологжан до революции. На первом этаже воссозданы интерьеры гостиной, столовой, детской и кабинета рубежа XIX–XX веков. На втором этаже размещена выставка «История вологодского портрета XVIII–XIX веков» из дворянских усадеб Вологодской губернии. Экспозиция погружает в атмосферу ушедшей эпохи.',
+                personImage: 'images/mir_lady.jpg',
+                image: 'images/mir-veshchey.jpg',
+                coords: [59.224767, 39.877083]
+            },
+            {
+                name: 'Памятник К. Н. Батюшкову',
+                address: 'Кремлёвская площадь',
+                phone: '—',
+                age: '0+',
+                desc: 'Памятник поэту, предшественнику Пушкина. Установлен в 1987 году.',
+                history: 'Памятник Константину Батюшкову установлен в 1987 году к 200-летию со дня рождения поэта. Батюшков родился в Вологде в 1787 году и провёл здесь последние 22 года жизни. Его называют реформатором русского стиха и литературным предшественником Пушкина. Памятник расположен на Кремлёвской площади, у церкви Александра Невского.',
+                personImage: 'images/batyushkov_portrait.jpg',
+                image: 'images/batyushkov.jpg',
+                coords: [59.224711, 39.883986]
+            }
         ];
 
         const list = document.getElementById('attractionsList');
@@ -340,75 +499,95 @@
             const block = document.createElement('div');
             block.className = 'attraction-block';
             block.innerHTML = `
-                <div class="block-content">
-                    <div class="block-header">
-                        <div class="block-image"><img src="${attr.image}" onerror="this.style.display='none';this.parentElement.innerHTML='<i class=\\'fas fa-image\\'></i>';"></div>
-                        <div class="block-title">
-                            <h2>${attr.name}</h2>
-                            <div class="block-rating-mini"><i class="fas fa-location-dot" style="color:var(--wine);"></i> ${attr.address}</div>
-                        </div>
+                <div class="block-header">
+                    <div class="block-image"><img src="${attr.image}" onerror="this.style.display='none';this.parentElement.innerHTML='<i class=\\'fas fa-image\\'></i>';"></div>
+                    <div class="block-title">
+                        <h2>${attr.name}</h2>
+                        <div class="block-rating-mini"><i class="fas fa-location-dot"></i> ${attr.address}</div>
                     </div>
-                    <div class="block-details">
-                        <p>${attr.desc}</p>
-                        <div class="block-contact">
-                            <span><i class="fas fa-phone-alt"></i> ${attr.phone}</span>
-                            <span><i class="fas fa-location-dot"></i> ${attr.address}</span>
-                        </div>
-                        <div class="age-badge"><i class="fas fa-child"></i> ${attr.age}</div>
-                        <div class="btn-group">
-                            <button class="btn btn-wine order-btn" data-i="${i}"><i class="fas fa-envelope"></i> Подать заявку</button>
-                            <button class="btn btn-ghost map-btn" data-i="${i}"><i class="fas fa-map-pin"></i> Показать на карте</button>
-                        </div>
-                    </div>
+                </div>
+                <div class="block-meta">
+                    <span class="age-badge"><i class="fas fa-child"></i> ${attr.age}</span>
+                    <span><i class="fas fa-phone-alt"></i> ${attr.phone}</span>
+                </div>
+                <div class="block-actions">
+                    <button class="btn btn-wine info-btn" data-i="${i}"><i class="fas fa-book-open"></i> Подробнее</button>
+                    <button class="btn btn-ghost map-btn" data-i="${i}"><i class="fas fa-map-pin"></i> Показать на карте</button>
+                </div>
+                <div class="map-actions" id="mapActions${i}">
+                    ${attr.phone !== '—' ? `<a class="btn btn-ghost" href="tel:${attr.phone.replace(/[^+\d]/g, '')}"><i class="fas fa-phone-alt"></i> Позвонить</a>` : ''}
+                    <button class="btn btn-wine order-btn" data-i="${i}"><i class="fas fa-envelope"></i> Подать заявку</button>
                 </div>`;
             list.appendChild(block);
 
-            block.querySelector('.block-header').addEventListener('click', () => block.classList.toggle('open'));
-            block.querySelector('.order-btn').addEventListener('click', (e) => { e.stopPropagation(); openModal(attractions[i]); });
+            block.querySelector('.info-btn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                openStory(attractions[i]);
+            });
+
             block.querySelector('.map-btn').addEventListener('click', (e) => {
                 e.stopPropagation();
                 if (!map) { alert('Карта ещё загружается. Подождите пару секунд.'); return; }
                 map.setCenter(attr.coords, 16, { duration: 500 });
                 placemarks[i].balloon.open();
+                const actions = document.getElementById('mapActions' + i);
+                actions.classList.toggle('open');
+            });
+
+            block.querySelector('.order-btn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                openBooking(attractions[i]);
             });
         });
 
-        function openModal(attr) {
+        // ===== ПОДРОБНЕЕ: КАК СТРАНИЦА КНИГИ =====
+        function openStory(attr) {
+            const firstLetter = attr.history.charAt(0);
+            const rest = attr.history.slice(1);
             modalContent.innerHTML = `
                 <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
-                <h2>${attr.name}</h2>
-                <div class="age-badge"><i class="fas fa-child"></i> Рекомендуемый возраст: ${attr.age}</div>
-                <div class="modal-section">
-                    <h3><i class="fas fa-info-circle"></i> Описание</h3>
-                    <p>${attr.desc}</p>
-                </div>
-                <div class="modal-section">
-                    <h3><i class="fas fa-history"></i> История</h3>
-                    <p>${attr.history}</p>
-                </div>
-                <div class="modal-section">
-                    <h3><i class="fas fa-address-book"></i> Контакты</h3>
-                    <div class="modal-contact">
-                        <div><i class="fas fa-phone-alt"></i> ${attr.phone}</div>
-                        <div><i class="fas fa-location-dot"></i> ${attr.address}</div>
+                <div class="story-hero">
+                    <img src="${attr.personImage}" alt="${attr.name}" onerror="this.style.display='none';">
+                    <div class="story-hero-text">
+                        <h2>${attr.name}</h2>
+                        <div class="story-sub">${attr.address} · ${attr.age}</div>
                     </div>
                 </div>
-                <div class="modal-section">
-                    <h3><i class="fas fa-envelope"></i> Заявка на экскурсию</h3>
-                    <form class="booking-form" id="bookingForm">
-                        <label>Дата</label>
-                        <input type="date" name="date" required>
-                        <label>Время</label>
-                        <input type="time" name="time" required>
-                        <label>Количество человек</label>
-                        <input type="number" name="people" min="1" max="20" value="2" required>
-                        <label>Ваше имя</label>
-                        <input type="text" name="name" placeholder="Иван" required>
-                        <label>Телефон или e-mail</label>
-                        <input type="text" name="contact" placeholder="+7 ... или mail@..." required>
-                        <button type="submit" class="btn btn-wine" style="margin-top:0.3rem;"><i class="fas fa-check"></i> Отправить заявку</button>
-                    </form>
+                <div class="story-body">
+                    <p><span style="font-size:0;">${firstLetter}</span>${rest}</p>
+                </div>
+                <div class="story-contact">
+                    <div><i class="fas fa-phone-alt"></i> ${attr.phone}</div>
+                    <div><i class="fas fa-location-dot"></i> ${attr.address}</div>
+                </div>
+                <div class="story-actions">
+                    <button class="btn btn-wine order-btn2" data-i="${attractions.indexOf(attr)}"><i class="fas fa-envelope"></i> Подать заявку</button>
+                    ${attr.phone !== '—' ? `<a class="btn btn-ghost" href="tel:${attr.phone.replace(/[^+\d]/g, '')}"><i class="fas fa-phone-alt"></i> Позвонить</a>` : ''}
                 </div>`;
+            modalOverlay.classList.add('active');
+            document.getElementById('modalClose').addEventListener('click', () => modalOverlay.classList.remove('active'));
+            modalContent.querySelector('.order-btn2').addEventListener('click', () => openBooking(attr));
+        }
+
+        // ===== ФОРМА ЗАЯВКИ =====
+        function openBooking(attr) {
+            modalContent.innerHTML = `
+                <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+                <h2 style="font-size:1.4rem; margin-bottom:0.6rem;">Заявка: ${attr.name}</h2>
+                <p style="font-size:0.85rem; color:var(--ink-soft); margin-bottom:1.2rem; font-family:system-ui,sans-serif;">Оставьте контакты — мы свяжемся с вами и подтвердим экскурсию.</p>
+                <form class="booking-form" id="bookingForm">
+                    <label>Дата</label>
+                    <input type="date" name="date" required>
+                    <label>Время</label>
+                    <input type="time" name="time" required>
+                    <label>Количество человек</label>
+                    <input type="number" name="people" min="1" max="20" value="2" required>
+                    <label>Ваше имя</label>
+                    <input type="text" name="name" placeholder="Иван" required>
+                    <label>Телефон или e-mail</label>
+                    <input type="text" name="contact" placeholder="+7 ... или mail@..." required>
+                    <button type="submit" class="btn btn-wine" style="margin-top:0.4rem;"><i class="fas fa-check"></i> Отправить заявку</button>
+                </form>`;
             modalOverlay.classList.add('active');
             document.getElementById('modalClose').addEventListener('click', () => modalOverlay.classList.remove('active'));
 
