@@ -5,70 +5,189 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Вологда — Душа Русского Севера</title>
     <meta name="theme-color" content="#c0392b">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/favicon.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
     <style>
+        :root {
+            --bg: #faf8f5;
+            --panel-bg: #ffffff;
+            --text: #1d1d1f;
+            --text-muted: #86868b;
+            --border: #f0ebe4;
+            --border-strong: #e0d5c5;
+            --accent: #c0392b;
+            --accent-hover: #a93226;
+            --shadow: rgba(0,0,0,0.03);
+            --shadow-strong: rgba(0,0,0,0.08);
+            --card-bg: #ffffff;
+            --input-bg: #ffffff;
+            --map-bg: #e8e4dc;
+        }
+        [data-theme="dark"] {
+            --bg: #1a1a1e;
+            --panel-bg: #252529;
+            --text: #f5f5f7;
+            --text-muted: #a1a1a6;
+            --border: #3a3a3f;
+            --border-strong: #4a4a50;
+            --accent: #e74c3c;
+            --accent-hover: #c0392b;
+            --shadow: rgba(0,0,0,0.3);
+            --shadow-strong: rgba(0,0,0,0.5);
+            --card-bg: #2c2c31;
+            --input-bg: #1a1a1e;
+            --map-bg: #2a2a2e;
+        }
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: #faf8f5; color: #1d1d1f; height: 100vh; overflow: hidden; }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg); color: var(--text);
+            height: 100vh; overflow: hidden;
+            transition: background 0.4s ease, color 0.4s ease;
+        }
         .layout { display: flex; height: 100vh; }
-        .left-panel { width: 520px; min-width: 400px; height: 100vh; overflow-y: auto; padding: 1.5rem 1.2rem 1rem 1.5rem; background: #faf8f5; display: flex; flex-direction: column; }
+
+        @keyframes cardIn {
+            from { opacity: 0; transform: translateY(20px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .left-panel {
+            width: 520px; min-width: 400px; height: 100vh; overflow-y: auto;
+            padding: 1.5rem 1.2rem 1rem 1.5rem; background: var(--bg);
+            display: flex; flex-direction: column;
+            transition: background 0.4s ease;
+        }
         .left-panel::-webkit-scrollbar { width: 6px; }
-        .left-panel::-webkit-scrollbar-thumb { background: #d6cbb8; border-radius: 3px; }
-        header { margin-bottom: 1.5rem; background: #fff; border-radius: 24px; padding: 1.4rem 1.6rem; box-shadow: 0 10px 30px rgba(0,0,0,0.03); border: 1px solid #f0ebe4; position: relative; overflow: hidden; }
-        header::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #c0392b, #e8c9a0, #b8945c); }
-        .header-top { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem; }
-        .bird-icon { width: 60px; height: 60px; flex-shrink: 0; }
+        .left-panel::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
+
+        header {
+            margin-bottom: 1.5rem; background: var(--panel-bg);
+            border-radius: 24px; padding: 1.2rem 1.4rem;
+            box-shadow: 0 10px 30px var(--shadow);
+            border: 1px solid var(--border); position: relative; overflow: hidden;
+            animation: slideDown 0.6s ease forwards; flex-shrink: 0;
+            transition: background 0.4s ease, border-color 0.4s ease;
+        }
+        header::after {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, var(--accent), #e8c9a0, #b8945c);
+        }
+        .header-top { display: flex; align-items: center; gap: 0.9rem; }
+        .bird-icon { width: 50px; height: 50px; flex-shrink: 0; }
         .bird-icon img { width: 100%; height: 100%; object-fit: contain; }
-        .header-titles h1 { font-size: 1.45rem; font-weight: 300; letter-spacing: -0.5px; }
+        .header-titles h1 { font-size: 1.35rem; font-weight: 300; letter-spacing: -0.5px; line-height: 1.25; }
         .header-titles h1 b { font-weight: 700; }
-        .header-titles h1 span { font-weight: 600; color: #c0392b; }
-        .subtitle { font-size: 0.85rem; color: #86868b; margin-top: 0.5rem; line-height: 1.4; }
-        .attractions-list { display: flex; flex-direction: column; gap: 1rem; padding-top: 0.5rem; margin-bottom: 2rem; }
-        .attraction-block { background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.03); border: 1px solid #f0ebe4; transition: all 0.3s ease; position: relative; display: flex; }
-        .attraction-block::before { content: ''; width: 5px; height: 100%; background: linear-gradient(180deg, #c0392b, #b8945c); position: absolute; left: 0; top: 0; opacity: 0.3; transition: opacity 0.3s ease; }
-        .attraction-block:hover { box-shadow: 0 15px 40px rgba(0,0,0,0.08); border-color: #e8e0d5; transform: translateY(-2px); }
-        .attraction-block:hover::before { opacity: 1; }
-        .block-content { width: 100%; padding-left: 5px; }
-        .block-header { display: flex; align-items: center; gap: 1.2rem; padding: 1.2rem; cursor: pointer; }
-        .block-image { width: 110px; height: 85px; border-radius: 14px; flex-shrink: 0; background: #f5efe8; display: flex; align-items: center; justify-content: center; color: #b8945c; font-size: 2rem; overflow: hidden; }
+        .header-titles h1 span { font-weight: 600; color: var(--accent); }
+        .subtitle { font-size: 0.82rem; color: var(--text-muted); margin-top: 0.6rem; line-height: 1.45; }
+
+        .attractions-list { display: flex; flex-direction: column; gap: 0.9rem; padding-top: 0.3rem; margin-bottom: 2rem; }
+
+        .attraction-block {
+            background: var(--card-bg); border-radius: 18px; overflow: hidden;
+            box-shadow: 0 4px 15px var(--shadow); border: 1px solid var(--border);
+            position: relative; display: flex;
+            animation: cardIn 0.5s ease forwards; opacity: 0;
+            transition: background 0.4s ease, border-color 0.4s ease, transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .attraction-block:nth-child(1) { animation-delay: 0.05s; }
+        .attraction-block:nth-child(2) { animation-delay: 0.1s; }
+        .attraction-block:nth-child(3) { animation-delay: 0.15s; }
+        .attraction-block:nth-child(4) { animation-delay: 0.2s; }
+        .attraction-block:nth-child(5) { animation-delay: 0.25s; }
+        .attraction-block:nth-child(6) { animation-delay: 0.3s; }
+        .attraction-block:nth-child(7) { animation-delay: 0.35s; }
+        .attraction-block:nth-child(8) { animation-delay: 0.4s; }
+        .attraction-block:nth-child(9) { animation-delay: 0.45s; }
+
+        .attraction-block::before {
+            content: ''; width: 4px; height: 100%;
+            background: linear-gradient(180deg, var(--accent), #b8945c);
+            position: absolute; left: 0; top: 0; opacity: 0.4;
+            transition: opacity 0.3s ease, width 0.3s ease;
+        }
+        .attraction-block:hover { box-shadow: 0 12px 35px var(--shadow-strong); transform: translateY(-2px); }
+        .attraction-block:hover::before { opacity: 1; width: 5px; }
+
+        .block-content { width: 100%; padding-left: 4px; }
+        .block-header {
+            display: flex; align-items: center; gap: 0.9rem;
+            padding: 1rem 1rem 0.9rem 1rem; cursor: pointer;
+        }
+        .block-image {
+            width: 90px; height: 70px; border-radius: 12px; flex-shrink: 0;
+            background: var(--border); display: flex; align-items: center; justify-content: center;
+            color: #b8945c; font-size: 1.6rem; overflow: hidden;
+        }
         .block-image img { width: 100%; height: 100%; object-fit: cover; }
-        .block-title { flex: 1; }
-        .block-title h2 { font-size: 1.15rem; font-weight: 600; margin-bottom: 0.2rem; }
-        .block-rating-mini { display: flex; align-items: center; gap: 0.3rem; font-size: 0.8rem; color: #86868b; }
+        .block-title { flex: 1; min-width: 0; }
+        .block-title-row { display: flex; align-items: center; gap: 0.5rem; }
+        .block-title h2 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.15rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .btn-map-icon {
+            width: 30px; height: 30px; border-radius: 50%; border: none;
+            background: var(--border); color: var(--accent); cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.85rem; flex-shrink: 0;
+            transition: all 0.25s ease;
+        }
+        .btn-map-icon:hover { background: var(--accent); color: #fff; transform: scale(1.1); }
+        .block-rating-mini { display: flex; align-items: center; gap: 0.3rem; font-size: 0.78rem; color: var(--text-muted); }
+
         .block-details { max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.5s ease, opacity 0.4s ease, padding 0.3s ease; padding: 0 1.2rem; }
         .attraction-block.open .block-details { max-height: 800px; opacity: 1; padding: 0 1.2rem 1.2rem; }
-        .block-details p { font-size: 0.88rem; color: #4a4a4a; line-height: 1.6; margin-bottom: 0.8rem; border-top: 1px solid #f0ebe4; padding-top: 1rem; }
-        .block-contact { font-size: 0.82rem; color: #4a4a4a; margin-bottom: 0.6rem; display: flex; flex-direction: column; gap: 0.35rem; }
-        .block-contact i { color: #c0392b; width: 16px; }
-        .age-badge { display: inline-flex; align-items: center; gap: 0.3rem; background: #fdecea; color: #c0392b; font-size: 0.75rem; padding: 0.25rem 0.7rem; border-radius: 20px; margin-bottom: 0.8rem; font-weight: 600; }
+        .block-details p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 0.8rem; border-top: 1px solid var(--border); padding-top: 1rem; }
+        .block-contact { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.6rem; display: flex; flex-direction: column; gap: 0.35rem; }
+        .block-contact i { color: var(--accent); width: 16px; }
+        .age-badge { display: inline-flex; align-items: center; gap: 0.3rem; background: rgba(192,57,43,0.1); color: var(--accent); font-size: 0.75rem; padding: 0.25rem 0.7rem; border-radius: 20px; margin-bottom: 0.8rem; font-weight: 600; }
         .btn-group { display: flex; gap: 0.6rem; flex-wrap: wrap; }
-        .btn { border: none; padding: 0.6rem 1.2rem; border-radius: 40px; font-size: 0.82rem; font-weight: 500; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 0.5rem; transition: all 0.3s ease; }
-        .btn-primary { background: #1d1d1f; color: #fff; }
-        .btn-primary:hover { background: #c0392b; transform: translateY(-1px); }
-        .btn-accent { background: #c0392b; color: #fff; }
-        .btn-accent:hover { background: #a93226; }
-        .footer-note { margin-top: auto; padding-top: 1.5rem; padding-bottom: 0.5rem; border-top: 1px solid #f0ebe4; font-size: 0.75rem; color: #aeaeb2; text-align: center; display: flex; align-items: center; justify-content: center; gap: 0.4rem; }
-        .right-panel { flex: 1; height: 100vh; display: flex; flex-direction: column; background: #e8e4dc; position: relative; overflow: hidden; }
+        .btn { border: none; padding: 0.55rem 1.1rem; border-radius: 40px; font-size: 0.8rem; font-weight: 500; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.25s ease; }
+        .btn-primary { background: var(--text); color: var(--bg); }
+        .btn-primary:hover { background: var(--accent); color: #fff; transform: translateY(-1px); }
+        .btn-accent { background: var(--accent); color: #fff; }
+        .btn-accent:hover { background: var(--accent-hover); transform: translateY(-1px); }
+
+        .footer-note { margin-top: auto; padding-top: 1.5rem; padding-bottom: 0.5rem; border-top: 1px solid var(--border); font-size: 0.75rem; color: var(--text-muted); text-align: center; display: flex; align-items: center; justify-content: center; gap: 0.4rem; }
+
+        .right-panel { flex: 1; height: 100vh; display: flex; flex-direction: column; background: var(--map-bg); position: relative; overflow: hidden; transition: background 0.4s ease; }
         #map-container { flex: 1; width: 100%; position: relative; }
         #map { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
-        .map-hint { position: absolute; top: 16px; left: 50%; transform: translateX(-50%); background: rgba(255,255,255,0.9); padding: 0.45rem 1.2rem; border-radius: 40px; font-size: 0.78rem; color: #4a4a4a; z-index: 20; pointer-events: none; white-space: nowrap; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+
+        .map-hint { position: absolute; top: 16px; left: 50%; transform: translateX(-50%); background: var(--panel-bg); padding: 0.45rem 1.2rem; border-radius: 40px; font-size: 0.78rem; color: var(--text-muted); z-index: 20; pointer-events: none; white-space: nowrap; box-shadow: 0 2px 12px var(--shadow); transition: background 0.4s ease; }
+
+        .theme-toggle {
+            position: absolute; top: 16px; right: 16px; z-index: 25;
+            width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border);
+            background: var(--panel-bg); color: var(--text); cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem; box-shadow: 0 4px 15px var(--shadow);
+            transition: all 0.3s ease;
+        }
+        .theme-toggle:hover { background: var(--accent); color: #fff; transform: rotate(20deg) scale(1.05); }
+
         .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(5px); z-index: 10000; display: none; align-items: center; justify-content: center; padding: 1rem; }
         .modal-overlay.active { display: flex; }
-        .modal { background: #fff; border-radius: 28px; max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 2.2rem; position: relative; border-top: 5px solid #c0392b; }
-        .modal-close { position: absolute; top: 1.2rem; right: 1.2rem; background: #fff; border: 1.5px solid #e0d5c5; width: 38px; height: 38px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; color: #1d1d1f; display: flex; align-items: center; justify-content: center; }
-        .modal-close:hover { background: #c0392b; color: #fff; }
+        .modal { background: var(--panel-bg); border-radius: 28px; max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 2.2rem; position: relative; border-top: 5px solid var(--accent); transition: background 0.4s ease; }
+        .modal-close { position: absolute; top: 1.2rem; right: 1.2rem; background: var(--panel-bg); border: 1.5px solid var(--border-strong); width: 38px; height: 38px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; color: var(--text); display: flex; align-items: center; justify-content: center; transition: all 0.25s ease; }
+        .modal-close:hover { background: var(--accent); color: #fff; }
         .modal h2 { font-size: 1.6rem; font-weight: 600; margin-bottom: 0.3rem; padding-right: 2.5rem; }
-        .modal .modal-image { width: 100%; height: 220px; border-radius: 18px; margin: 1rem 0 1.2rem; overflow: hidden; background: #f5efe8; display: flex; align-items: center; justify-content: center; color: #b8945c; font-size: 3rem; }
+        .modal .modal-image { width: 100%; height: 220px; border-radius: 18px; margin: 1rem 0 1.2rem; overflow: hidden; background: var(--border); display: flex; align-items: center; justify-content: center; color: #b8945c; font-size: 3rem; }
         .modal .modal-image img { width: 100%; height: 100%; object-fit: cover; }
         .modal-section { margin-bottom: 1.5rem; }
         .modal-section h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
-        .modal-section h3 i { color: #c0392b; }
-        .modal-section p { font-size: 0.92rem; color: #4a4a4a; line-height: 1.7; }
-        .modal-contact { background: #faf8f5; border-radius: 14px; padding: 1rem 1.2rem; font-size: 0.9rem; line-height: 1.8; }
-        .modal-contact i { color: #c0392b; width: 20px; }
+        .modal-section h3 i { color: var(--accent); }
+        .modal-section p { font-size: 0.92rem; color: var(--text-muted); line-height: 1.7; }
+        .modal-contact { background: var(--bg); border-radius: 14px; padding: 1rem 1.2rem; font-size: 0.9rem; line-height: 1.8; color: var(--text-muted); }
+        .modal-contact i { color: var(--accent); width: 20px; }
         .booking-form { display: flex; flex-direction: column; gap: 0.7rem; }
-        .booking-form label { font-size: 0.8rem; color: #86868b; font-weight: 500; }
-        .booking-form input, .booking-form select { padding: 0.6rem 0.8rem; border: 1px solid #e0d5c5; border-radius: 10px; font-size: 0.88rem; font-family: inherit; outline: none; }
-        .booking-form input:focus, .booking-form select:focus { border-color: #c0392b; }
+        .booking-form label { font-size: 0.8rem; color: var(--text-muted); font-weight: 500; }
+        .booking-form input, .booking-form select { padding: 0.6rem 0.8rem; border: 1px solid var(--border-strong); border-radius: 10px; font-size: 0.88rem; font-family: inherit; outline: none; background: var(--input-bg); color: var(--text); transition: border 0.2s ease, background 0.4s ease; }
+        .booking-form input:focus, .booking-form select:focus { border-color: var(--accent); }
+
         @media (max-width: 900px) {
             body { overflow: auto; height: auto; }
             .layout { flex-direction: column; height: auto; }
@@ -78,14 +197,14 @@
         }
     </style>
 </head>
-<body>
+<body data-theme="light">
     <div class="layout">
         <div class="left-panel">
             <header>
                 <div class="header-top">
                     <div class="bird-icon">
                         <img src="images/bird.jpg" alt="Душа Русского Севера" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <div style="display:none; width: 100%; height: 100%; color: #c0392b; font-weight: 800; font-size: 0.65rem; line-height: 1.1; text-transform: uppercase; flex-direction: column; justify-content: center;">
+                        <div style="display:none; width: 100%; height: 100%; color: var(--accent); font-weight: 800; font-size: 0.6rem; line-height: 1.1; text-transform: uppercase; flex-direction: column; justify-content: center;">
                             <span>Душа</span><span>Русского</span><span>Севера</span>
                         </div>
                     </div>
@@ -93,13 +212,14 @@
                         <h1><b>Вологда</b> <span>— Душа Русского Севера</span></h1>
                     </div>
                 </div>
-                <p class="subtitle">Нажмите на карточку, чтобы увидеть объект на карте. Кнопка «Маршрут» построит путь до места.</p>
+                <p class="subtitle">Нажмите на карточку, чтобы раскрыть описание. Иконка <i class="fas fa-map-pin" style="color:var(--accent);"></i> рядом с названием покажет объект на карте.</p>
             </header>
             <div class="attractions-list" id="attractionsList"></div>
             <div class="footer-note"><i class="far fa-copyright"></i> Информация о музеях и контактах — из открытых источников</div>
         </div>
         <div class="right-panel">
-            <div class="map-hint"><i class="fas fa-mouse-pointer"></i> Клик по метке или карточке — показать на карте</div>
+            <div class="map-hint"><i class="fas fa-mouse-pointer"></i> Клик по метке или иконке у названия — показать на карте</div>
+            <button class="theme-toggle" id="themeToggle" title="Сменить тему"><i class="fas fa-moon"></i></button>
             <div id="map-container">
                 <div id="map"></div>
             </div>
@@ -112,7 +232,7 @@
 
     <script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU&apikey=ВАШ_API_КЛЮЧ" type="text/javascript"></script>
     <script>
-        const API_BASE = ''; // если сервер локально — оставь '', если на другом порту — 'http://localhost:3000'
+        const API_BASE = '';
 
         const attractions = [
             {
@@ -143,7 +263,7 @@
                 desc: 'Посвящён знаменитому вологодскому кружеву. Промысел возник в XIX веке.',
                 history: 'Музей кружева открылся в 2010 году в здании начала XIX века. Экспозиция рассказывает об истории вологодского кружева.',
                 image: 'images/lace.jpe',
-                coords: [59.224303, 39.884935]
+                coords: [59.223886, 39.884770]
             },
             {
                 name: 'Дом Засецких',
@@ -193,7 +313,7 @@
                 desc: 'Музей быта вологжан до революции.',
                 history: 'Первый этаж рассказывает о быте жителей Вологды до революции.',
                 image: 'images/mir-veshchey.jpg',
-                coords: [59.2212, 39.8785]
+                coords: [59.224767, 39.877083]
             },
             {
                 name: 'Памятник К. Н. Батюшкову',
@@ -203,7 +323,7 @@
                 desc: 'Памятник поэту, предшественнику Пушкина. Установлен в 1987 году.',
                 history: 'Памятник Константину Батюшкову установлен в 1987 году к 200-летию со дня рождения поэта.',
                 image: 'images/batyushkov.jpg',
-                coords: [59.2238, 39.8830]
+                coords: [59.224711, 39.883986]
             }
         ];
 
@@ -215,7 +335,6 @@
         let placemarks = [];
         let currentRoute = null;
 
-        // ========== ЯНДЕКС.КАРТА ==========
         ymaps.ready(() => {
             map = new ymaps.Map('map', {
                 center: [59.2215, 39.8860],
@@ -240,7 +359,6 @@
             });
         });
 
-        // ========== ЛЕВАЯ ПАНЕЛЬ ==========
         attractions.forEach((attr, i) => {
             const block = document.createElement('div');
             block.className = 'attraction-block';
@@ -250,8 +368,11 @@
                     <div class="block-header">
                         <div class="block-image"><img src="${attr.image}" onerror="this.style.display='none';this.parentElement.innerHTML='<i class=\\'fas fa-image\\'></i>';"></div>
                         <div class="block-title">
-                            <h2>${attr.name}</h2>
-                            <div class="block-rating-mini"><i class="fas fa-map-pin" style="color:#c0392b;"></i> ${attr.address}</div>
+                            <div class="block-title-row">
+                                <h2>${attr.name}</h2>
+                                <button class="btn-map-icon show-on-map" data-i="${i}" title="Показать на карте"><i class="fas fa-map-pin"></i></button>
+                            </div>
+                            <div class="block-rating-mini"><i class="fas fa-location-dot" style="color:var(--accent);"></i> ${attr.address}</div>
                         </div>
                     </div>
                     <div class="block-details">
@@ -262,7 +383,6 @@
                         </div>
                         <div class="age-badge"><i class="fas fa-child"></i> ${attr.age}</div>
                         <div class="btn-group">
-                            <button class="btn btn-primary show-on-map" data-i="${i}"><i class="fas fa-map-marked-alt"></i> Показать на карте</button>
                             <button class="btn btn-accent build-route" data-i="${i}"><i class="fas fa-route"></i> Маршрут</button>
                             <button class="btn btn-primary info-btn" data-i="${i}"><i class="fas fa-book-open"></i> Подробнее</button>
                         </div>
@@ -270,72 +390,51 @@
                 </div>`;
             list.appendChild(block);
 
-            // Клик по шапке — раскрыть/свернуть
-            block.querySelector('.block-header').addEventListener('click', () => {
+            block.querySelector('.block-header').addEventListener('click', (e) => {
+                if (e.target.closest('.show-on-map')) return;
                 block.classList.toggle('open');
             });
 
-            // Показать на карте
             block.querySelector('.show-on-map').addEventListener('click', (e) => {
                 e.stopPropagation();
                 if (!map) return;
-                const attr = attractions[i];
                 map.setCenter(attr.coords, 16, { duration: 400 });
                 placemarks[i].balloon.open();
             });
 
-            // Маршрут
             block.querySelector('.build-route').addEventListener('click', (e) => {
                 e.stopPropagation();
                 buildRoute(i);
             });
 
-            // Подробнее
             block.querySelector('.info-btn').addEventListener('click', (e) => {
                 e.stopPropagation();
                 openModal(attractions[i]);
             });
         });
 
-        // ========== ПОСТРОЕНИЕ МАРШРУТА ==========
         function buildRoute(index) {
-            if (!map) {
-                alert('Карта ещё не загрузилась. Подождите пару секунд.');
-                return;
-            }
-
-            // Удаляем старый маршрут
-            if (currentRoute) {
-                map.geoObjects.remove(currentRoute);
-                currentRoute = null;
-            }
-
+            if (!map) { alert('Карта ещё не загрузилась.'); return; }
+            if (currentRoute) { map.geoObjects.remove(currentRoute); currentRoute = null; }
             const dest = attractions[index].coords;
 
             function drawRoute(start) {
-                ymaps.route([start, dest], { avoidTrafficJams: false })
+                ymaps.route([start, dest])
                     .then(route => {
                         map.geoObjects.add(route);
                         currentRoute = route;
-                        // Подгоняем масштаб под маршрут
                         map.setBounds(route.getBounds(), { checkZoomRange: true, zoomMargin: 50 });
                     })
                     .catch(err => {
                         console.error('Ошибка маршрута:', err);
-                        alert('Не удалось построить маршрут: ' + (err.message || 'неизвестная ошибка') + '\nПроверьте, что API-ключ Яндекс.Карт активен и маршрутизация доступна.');
+                        alert('Не удалось построить маршрут. Проверьте API-ключ Яндекс.Карт.\n' + (err.message || ''));
                     });
             }
 
-            // Пробуем геолокацию
             if (navigator.geolocation) {
                 navigator.geolocation.getCurrentPosition(
-                    (pos) => {
-                        drawRoute([pos.coords.latitude, pos.coords.longitude]);
-                    },
-                    () => {
-                        // Если геолокация запрещена — строим от центра карты
-                        drawRoute(map.getCenter());
-                    },
+                    (pos) => drawRoute([pos.coords.latitude, pos.coords.longitude]),
+                    () => drawRoute(map.getCenter()),
                     { timeout: 5000 }
                 );
             } else {
@@ -343,7 +442,6 @@
             }
         }
 
-        // ========== МОДАЛЬНОЕ ОКНО ==========
         function openModal(attr) {
             modalContent.innerHTML = `
                 <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
@@ -416,6 +514,21 @@
         }
 
         modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) modalOverlay.classList.remove('active'); });
+
+        // ===== ТЕМА =====
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            document.body.setAttribute('data-theme', 'dark');
+            themeIcon.className = 'fas fa-sun';
+        }
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.body.getAttribute('data-theme') === 'dark';
+            document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            themeIcon.className = isDark ? 'fas fa-moon' : 'fas fa-sun';
+            localStorage.setItem('theme', isDark ? 'light' : 'dark');
+        });
     </script>
 </body>
 </html>
