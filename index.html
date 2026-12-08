@@ -63,10 +63,7 @@
         .header-titles h1 { font-size: 1.5rem; font-weight: 400; letter-spacing: -0.3px; line-height: 1.2; }
         .header-titles h1 b { font-weight: 700; color: var(--wine); }
         .header-titles h1 span { font-weight: 400; color: var(--ink-soft); font-style: italic; }
-        .slogan {
-            font-size: 1rem; color: var(--ink-soft); margin-top: 0.9rem;
-            line-height: 1.55; font-style: italic;
-        }
+        .slogan { font-size: 1rem; color: var(--ink-soft); margin-top: 0.9rem; line-height: 1.55; font-style: italic; }
         .about-line {
             font-size: 0.78rem; color: var(--ink-soft); margin-top: 0.9rem;
             line-height: 1.6; font-family: system-ui, sans-serif;
@@ -107,8 +104,7 @@
 
         .block-header {
             display: flex; align-items: center; gap: 1rem;
-            padding: 1.1rem 1.1rem 1rem 1.2rem;
-            cursor: pointer;
+            padding: 1.1rem 1.1rem 1rem 1.2rem; cursor: pointer;
         }
         .block-image {
             width: 90px; height: 72px; border-radius: 12px; flex-shrink: 0;
@@ -123,15 +119,12 @@
         .block-rating-mini { display: flex; align-items: center; gap: 0.35rem; font-size: 0.78rem; color: var(--ink-soft); font-family: system-ui, sans-serif; }
         .block-rating-mini i { color: var(--wine); }
 
-        /* Анимация раскрытия карточки в списке */
         .block-details {
             max-height: 0; opacity: 0; overflow: hidden;
             transition: max-height 0.6s var(--ease), opacity 0.5s var(--ease), padding 0.4s var(--ease);
             padding: 0 1.2rem;
         }
-        .attraction-block.open .block-details {
-            max-height: 900px; opacity: 1; padding: 0 1.2rem 1.2rem;
-        }
+        .attraction-block.open .block-details { max-height: 900px; opacity: 1; padding: 0 1.2rem 1.2rem; }
         .block-details p {
             font-size: 0.9rem; color: var(--ink-soft);
             line-height: 1.7; margin-bottom: 0.9rem;
@@ -165,10 +158,7 @@
         .btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
         .btn-ghost:hover { border-color: var(--wine); color: var(--wine); transform: translateY(-2px); }
 
-        .map-actions {
-            display: none; gap: 0.6rem; flex-wrap: wrap;
-            margin-top: 0.7rem; animation: riseIn 0.4s var(--ease);
-        }
+        .map-actions { display: none; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.7rem; animation: riseIn 0.4s var(--ease); }
         .map-actions.open { display: flex; }
 
         .footer-note { margin-top: auto; padding: 1.5rem 0 0.6rem; border-top: 1px solid var(--line); font-size: 0.74rem; color: var(--ink-soft); text-align: center; font-family: system-ui, sans-serif; display: flex; align-items: center; justify-content: center; gap: 0.4rem; }
@@ -220,8 +210,7 @@
         .fact-block {
             margin-top: 1.2rem; padding: 1rem 1.2rem;
             background: linear-gradient(135deg, rgba(184,148,92,0.12), rgba(122,46,42,0.06));
-            border-left: 3px solid var(--gold);
-            border-radius: 12px;
+            border-left: 3px solid var(--gold); border-radius: 12px;
             font-family: system-ui, sans-serif;
         }
         .fact-block h4 { font-size: 0.82rem; color: var(--wine); margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.4rem; text-transform: uppercase; letter-spacing: 0.5px; }
@@ -419,12 +408,12 @@
             {
                 name: 'Дом Засецких',
                 address: 'ул. Ленинградская, 12',
-                phone: '—',
+                phone: '',
                 age: '12+',
                 desc: 'Старейшее сохранившееся деревянное здание Вологды (1790-е).',
                 history: 'Дом Засецких — один из лучших образцов деревянного зодчества Вологды. Построен в конце XVIII века. Это редкий пример городского деревянного особняка, сохранившегося до наших дней почти в первозданном виде. Дом украшен резными наличниками и классическим портиком. Сегодня это объект культурного наследия федерального значения, реставрация которого продолжается.',
                 fact: 'Дом Засецких — старейшее сохранившееся деревянное здание Вологды. Его резные наличники считаются образцом вологодской школы резьбы.',
-                personImage: 'images/zasetsky_house.jpg',
+                personImage: '',
                 image: 'images/zasetsky.jpe',
                 coords: [59.223908, 39.876353]
             },
@@ -455,12 +444,12 @@
             {
                 name: 'Памятник 800-летию Вологды',
                 address: 'Кремлёвская площадь',
-                phone: '—',
+                phone: '',
                 age: '0+',
                 desc: 'Стела в честь 800-летия основания города, установленная в 1947 году.',
                 history: 'Обелиск в честь 800-летия Вологды был торжественно открыт в 1947 году на Кремлёвской площади. Монумент представляет собой высокую стелу с двуглавым орлом на вершине. Он установлен на месте древней Ленивой площадки, где, по преданию, в 1147 году было основано поселение, ставшее later Вологдой. Памятник — один из символов города и популярное место встреч вологжан.',
                 fact: 'Обелиск стоит на месте древней Ленивой площадки — именно здесь, по преданию, в 1147 году было основано поселение, из которого выросла Вологда.',
-                personImage: 'images/obelisk_view.jpg',
+                personImage: '',
                 image: 'images/obelisk.webp',
                 coords: [59.229176, 39.874865]
             },
@@ -472,14 +461,14 @@
                 desc: 'Музей быта вологжан до революции.',
                 history: 'Музей «Мир забытых вещей» расположен в деревянном особняке и рассказывает о жизни вологжан до революции. На первом этаже воссозданы интерьеры гостиной, столовой, детской и кабинета рубежа XIX–XX веков. На втором этаже размещена выставка «История вологодского портрета XVIII–XIX веков» из дворянских усадеб Вологодской губернии. Экспозиция погружает в атмосферу ушедшей эпохи.',
                 fact: 'В музее воссозданы интерьеры рубежа XIX–XX веков: гостиная, столовая, детская и кабинет — можно увидеть, как жила вологодская семья сто лет назад.',
-                personImage: 'images/mir_interior.jpg',
+                personImage: '',
                 image: 'images/mir-veshchey.jpg',
                 coords: [59.224767, 39.877083]
             },
             {
                 name: 'Памятник К. Н. Батюшкову',
                 address: 'Кремлёвская площадь',
-                phone: '—',
+                phone: '',
                 age: '0+',
                 desc: 'Памятник поэту, предшественнику Пушкина. Установлен в 1987 году.',
                 history: 'Памятник Константину Батюшкову установлен в 1987 году к 200-летию со дня рождения поэта. Батюшков родился в Вологде в 1787 году и провёл здесь последние 22 года жизни. Его называют реформатором русского стиха и литературным предшественником Пушкина. Памятник расположен на Кремлёвской площади, у церкви Александра Невского.',
@@ -524,6 +513,8 @@
         attractions.forEach((attr, i) => {
             const block = document.createElement('div');
             block.className = 'attraction-block';
+            const phoneLine = attr.phone ? `<span><i class="fas fa-phone-alt"></i> ${attr.phone}</span>` : '';
+            const callBtn = attr.phone ? `<a class="btn btn-ghost" href="tel:${attr.phone.replace(/[^+\d]/g, '')}"><i class="fas fa-phone-alt"></i> Позвонить</a>` : '';
             block.innerHTML = `
                 <div class="block-header">
                     <div class="block-image"><img src="${attr.image}" onerror="this.style.display='none';this.parentElement.innerHTML='<i class=\\'fas fa-image\\'></i>';"></div>
@@ -536,15 +527,14 @@
                     <p>${attr.desc}</p>
                     <div class="block-meta">
                         <span class="age-badge"><i class="fas fa-child"></i> ${attr.age}</span>
-                        <span><i class="fas fa-phone-alt"></i> ${attr.phone}</span>
+                        ${phoneLine}
                     </div>
                     <div class="btn-group">
                         <button class="btn btn-wine info-btn" data-i="${i}"><i class="fas fa-book-open"></i> Подробнее</button>
-                        <button class="btn btn-ghost fact-btn" data-i="${i}"><i class="fas fa-lightbulb"></i> Интересный факт</button>
                         <button class="btn btn-ghost map-btn" data-i="${i}"><i class="fas fa-map-pin"></i> Показать на карте</button>
                     </div>
                     <div class="map-actions" id="mapActions${i}">
-                        ${attr.phone !== '—' ? `<a class="btn btn-ghost" href="tel:${attr.phone.replace(/[^+\d]/g, '')}"><i class="fas fa-phone-alt"></i> Позвонить</a>` : ''}
+                        ${callBtn}
                         <button class="btn btn-wine order-btn" data-i="${i}"><i class="fas fa-envelope"></i> Подать заявку</button>
                     </div>
                 </div>`;
@@ -552,14 +542,12 @@
 
             block.querySelector('.block-header').addEventListener('click', () => block.classList.toggle('open'));
             block.querySelector('.info-btn').addEventListener('click', (e) => { e.stopPropagation(); openStory(attractions[i]); });
-            block.querySelector('.fact-btn').addEventListener('click', (e) => { e.stopPropagation(); openFact(attractions[i]); });
             block.querySelector('.map-btn').addEventListener('click', (e) => {
                 e.stopPropagation();
                 if (!map) { alert('Карта ещё загружается. Подождите пару секунд.'); return; }
                 map.setCenter(attr.coords, 16, { duration: 500 });
                 placemarks[i].balloon.open();
-                const actions = document.getElementById('mapActions' + i);
-                actions.classList.toggle('open');
+                document.getElementById('mapActions' + i).classList.toggle('open');
             });
             block.querySelector('.order-btn').addEventListener('click', (e) => { e.stopPropagation(); openBooking(attractions[i]); });
         });
@@ -567,10 +555,13 @@
         function openStory(attr) {
             const firstLetter = attr.history.charAt(0);
             const rest = attr.history.slice(1);
+            const personImg = attr.personImage ? `<img src="${attr.personImage}" alt="${attr.name}" onerror="this.style.display='none';">` : '';
+            const phoneContact = attr.phone ? `<div><i class="fas fa-phone-alt"></i> ${attr.phone}</div>` : '';
+            const callBtn = attr.phone ? `<a class="btn btn-ghost" href="tel:${attr.phone.replace(/[^+\d]/g, '')}"><i class="fas fa-phone-alt"></i> Позвонить</a>` : '';
             modalContent.innerHTML = `
                 <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
                 <div class="story-hero">
-                    <img src="${attr.personImage}" alt="${attr.name}" onerror="this.style.display='none';">
+                    ${personImg}
                     <div class="story-hero-text">
                         <h2>${attr.name}</h2>
                         <div class="story-sub">${attr.address} · ${attr.age}</div>
@@ -584,32 +575,16 @@
                     <p>${attr.fact}</p>
                 </div>
                 <div class="story-contact">
-                    <div><i class="fas fa-phone-alt"></i> ${attr.phone}</div>
+                    ${phoneContact}
                     <div><i class="fas fa-location-dot"></i> ${attr.address}</div>
                 </div>
                 <div class="story-actions">
-                    <button class="btn btn-wine order-btn2" data-i="${attractions.indexOf(attr)}"><i class="fas fa-envelope"></i> Подать заявку</button>
-                    ${attr.phone !== '—' ? `<a class="btn btn-ghost" href="tel:${attr.phone.replace(/[^+\d]/g, '')}"><i class="fas fa-phone-alt"></i> Позвонить</a>` : ''}
+                    <button class="btn btn-wine order-btn2"><i class="fas fa-envelope"></i> Подать заявку</button>
+                    ${callBtn}
                 </div>`;
             modalOverlay.classList.add('active');
             document.getElementById('modalClose').addEventListener('click', () => modalOverlay.classList.remove('active'));
             modalContent.querySelector('.order-btn2').addEventListener('click', () => openBooking(attr));
-        }
-
-        function openFact(attr) {
-            modalContent.innerHTML = `
-                <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
-                <h2 style="font-size:1.4rem; margin-bottom:0.8rem;">${attr.name}</h2>
-                <div class="fact-block">
-                    <h4><i class="fas fa-lightbulb"></i> Интересный факт</h4>
-                    <p>${attr.fact}</p>
-                </div>
-                <div class="story-actions">
-                    <button class="btn btn-ghost info-btn2"><i class="fas fa-book-open"></i> Полная история</button>
-                </div>`;
-            modalOverlay.classList.add('active');
-            document.getElementById('modalClose').addEventListener('click', () => modalOverlay.classList.remove('active'));
-            modalContent.querySelector('.info-btn2').addEventListener('click', () => openStory(attr));
         }
 
         function openBooking(attr) {
