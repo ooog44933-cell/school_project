@@ -2,8 +2,8 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Вологда — тихий путеводитель</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вологда — Душа Русского Севера</title>
     <meta name="theme-color" content="#7a2e2a">
     <link rel="icon" type="image/png" href="images/favicon.png">
     <link rel="apple-touch-icon" href="images/favicon.png">
@@ -29,11 +29,9 @@
             font-family: 'Georgia', 'Times New Roman', serif;
             background: var(--cream);
             color: var(--ink);
-            height: 100vh;
-            overflow: hidden;
+            min-height: 100vh;
             -webkit-font-smoothing: antialiased;
         }
-        .layout { display: flex; height: 100vh; }
 
         @keyframes riseIn {
             from { opacity: 0; transform: translateY(24px); }
@@ -48,60 +46,51 @@
             50% { transform: translateY(-4px); }
         }
 
-        .left-panel {
-            width: 540px;
-            min-width: 420px;
-            height: 100vh;
-            overflow-y: auto;
-            padding: 2rem 1.6rem 1.2rem 2rem;
-            background: var(--cream);
-            display: flex;
-            flex-direction: column;
+        .page {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 2.4rem 1.6rem 3rem;
         }
-        .left-panel::-webkit-scrollbar { width: 6px; }
-        .left-panel::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
 
         header {
-            margin-bottom: 2rem;
-            padding: 1.6rem 1.6rem 1.4rem;
+            margin-bottom: 2.2rem;
+            padding: 1.8rem 1.8rem 1.6rem;
             background: linear-gradient(160deg, var(--paper), #fdf9f3);
-            border-radius: 22px;
+            border-radius: 24px;
             box-shadow: var(--shadow-1);
             border: 1px solid var(--line);
             position: relative;
             overflow: hidden;
             animation: riseIn 0.9s var(--ease) forwards;
-            flex-shrink: 0;
         }
         header::before {
             content: '';
             position: absolute;
-            top: -40%; right: -20%;
-            width: 220px; height: 220px;
+            top: -40%; right: -15%;
+            width: 240px; height: 240px;
             background: radial-gradient(circle, rgba(184,148,92,0.18), transparent 70%);
             pointer-events: none;
         }
         .header-top { display: flex; align-items: center; gap: 1rem; }
-        .bird-icon { width: 52px; height: 52px; flex-shrink: 0; animation: drift 6s ease-in-out infinite; }
+        .bird-icon { width: 54px; height: 54px; flex-shrink: 0; animation: drift 6s ease-in-out infinite; }
         .bird-icon img { width: 100%; height: 100%; object-fit: contain; }
         .header-titles h1 {
-            font-size: 1.45rem;
+            font-size: 1.55rem;
             font-weight: 400;
             letter-spacing: -0.3px;
             line-height: 1.2;
-            font-family: 'Georgia', serif;
         }
         .header-titles h1 b { font-weight: 700; color: var(--wine); }
         .header-titles h1 span { font-weight: 400; color: var(--ink-soft); font-style: italic; }
         .subtitle {
-            font-size: 0.82rem;
+            font-size: 0.85rem;
             color: var(--ink-soft);
-            margin-top: 0.8rem;
-            line-height: 1.6;
+            margin-top: 0.9rem;
+            line-height: 1.65;
             font-family: system-ui, sans-serif;
         }
 
-        .attractions-list { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem; }
+        .attractions-list { display: flex; flex-direction: column; gap: 1rem; }
 
         .attraction-block {
             background: var(--paper);
@@ -115,15 +104,15 @@
             opacity: 0;
             transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
         }
-        .attraction-block:nth-child(1) { animation-delay: 0.1s; }
-        .attraction-block:nth-child(2) { animation-delay: 0.16s; }
-        .attraction-block:nth-child(3) { animation-delay: 0.22s; }
-        .attraction-block:nth-child(4) { animation-delay: 0.28s; }
-        .attraction-block:nth-child(5) { animation-delay: 0.34s; }
-        .attraction-block:nth-child(6) { animation-delay: 0.40s; }
-        .attraction-block:nth-child(7) { animation-delay: 0.46s; }
-        .attraction-block:nth-child(8) { animation-delay: 0.52s; }
-        .attraction-block:nth-child(9) { animation-delay: 0.58s; }
+        .attraction-block:nth-child(1) { animation-delay: 0.08s; }
+        .attraction-block:nth-child(2) { animation-delay: 0.14s; }
+        .attraction-block:nth-child(3) { animation-delay: 0.20s; }
+        .attraction-block:nth-child(4) { animation-delay: 0.26s; }
+        .attraction-block:nth-child(5) { animation-delay: 0.32s; }
+        .attraction-block:nth-child(6) { animation-delay: 0.38s; }
+        .attraction-block:nth-child(7) { animation-delay: 0.44s; }
+        .attraction-block:nth-child(8) { animation-delay: 0.50s; }
+        .attraction-block:nth-child(9) { animation-delay: 0.56s; }
 
         .attraction-block::before {
             content: '';
@@ -156,27 +145,12 @@
         .attraction-block:hover .block-image { transform: scale(1.04); }
         .block-image img { width: 100%; height: 100%; object-fit: cover; }
         .block-title { flex: 1; min-width: 0; }
-        .block-title-row { display: flex; align-items: center; gap: 0.5rem; }
         .block-title h2 {
-            font-size: 1.08rem;
+            font-size: 1.1rem;
             font-weight: 700;
             margin-bottom: 0.2rem;
             white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-            font-family: 'Georgia', serif;
         }
-        .btn-map-icon {
-            width: 30px; height: 30px;
-            border-radius: 50%;
-            border: 1px solid var(--line);
-            background: var(--cream);
-            color: var(--wine);
-            cursor: pointer;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 0.8rem;
-            flex-shrink: 0;
-            transition: all 0.4s var(--ease);
-        }
-        .btn-map-icon:hover { background: var(--wine); color: #fff; transform: scale(1.12) rotate(-6deg); }
         .block-rating-mini {
             display: flex; align-items: center; gap: 0.35rem;
             font-size: 0.78rem; color: var(--ink-soft);
@@ -234,41 +208,14 @@
         .btn-ghost:hover { border-color: var(--wine); color: var(--wine); transform: translateY(-2px); }
 
         .footer-note {
-            margin-top: auto;
-            padding: 1.5rem 0 0.6rem;
+            margin-top: 2.5rem;
+            padding-top: 1.5rem;
             border-top: 1px solid var(--line);
             font-size: 0.74rem;
             color: var(--ink-soft);
             text-align: center;
             font-family: system-ui, sans-serif;
             display: flex; align-items: center; justify-content: center; gap: 0.4rem;
-        }
-
-        .right-panel {
-            flex: 1; height: 100vh;
-            display: flex; flex-direction: column;
-            background: var(--cream-2);
-            position: relative;
-            overflow: hidden;
-        }
-        #map-container { flex: 1; width: 100%; position: relative; }
-        #map { position: absolute; inset: 0; }
-
-        .map-hint {
-            position: absolute; top: 18px; left: 50%;
-            transform: translateX(-50%);
-            background: rgba(255,253,250,0.92);
-            backdrop-filter: blur(6px);
-            padding: 0.5rem 1.2rem;
-            border-radius: 40px;
-            font-size: 0.76rem;
-            color: var(--ink-soft);
-            z-index: 20;
-            pointer-events: none;
-            white-space: nowrap;
-            box-shadow: var(--shadow-1);
-            font-family: system-ui, sans-serif;
-            animation: softFade 1.2s var(--ease) 0.6s both;
         }
 
         /* ===== МОДАЛКА ===== */
@@ -285,7 +232,7 @@
         .modal {
             background: var(--paper);
             border-radius: 26px;
-            max-width: 600px; width: 100%;
+            max-width: 560px; width: 100%;
             max-height: 90vh; overflow-y: auto;
             padding: 2.2rem;
             position: relative;
@@ -306,50 +253,55 @@
             transition: all 0.4s var(--ease);
         }
         .modal-close:hover { background: var(--wine); color: #fff; border-color: var(--wine); transform: rotate(90deg); }
-        .modal h2 { font-size: 1.6rem; font-weight: 700; margin-bottom: 0.4rem; padding-right: 2.5rem; }
-        .modal .modal-image {
-            width: 100%; height: 220px;
-            border-radius: 16px;
-            margin: 1rem 0 1.2rem;
-            overflow: hidden;
-            background: var(--cream-2);
-            display: flex; align-items: center; justify-content: center;
-            color: var(--gold); font-size: 3rem;
-        }
-        .modal .modal-image img { width: 100%; height: 100%; object-fit: cover; }
-        .modal-section { margin-bottom: 1.5rem; }
+        .modal h2 { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.4rem; padding-right: 2.5rem; }
+        .modal-section { margin-bottom: 1.4rem; }
         .modal-section h3 {
-            font-size: 1rem; font-weight: 700;
-            margin-bottom: 0.5rem;
+            font-size: 0.95rem; font-weight: 700;
+            margin-bottom: 0.45rem;
             display: flex; align-items: center; gap: 0.5rem;
         }
-        .modal-section h3 i { color: var(--wine); font-size: 0.9rem; }
-        .modal-section p { font-size: 0.92rem; color: var(--ink-soft); line-height: 1.75; font-family: system-ui, sans-serif; }
+        .modal-section h3 i { color: var(--wine); font-size: 0.85rem; }
+        .modal-section p { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.75; font-family: system-ui, sans-serif; }
         .modal-contact {
             background: var(--cream);
             border-radius: 14px;
             padding: 1rem 1.2rem;
-            font-size: 0.9rem; line-height: 1.9;
+            font-size: 0.88rem; line-height: 1.9;
             color: var(--ink-soft);
             font-family: system-ui, sans-serif;
         }
         .modal-contact i { color: var(--wine); width: 20px; }
 
+        .booking-form { display: flex; flex-direction: column; gap: 0.7rem; font-family: system-ui, sans-serif; }
+        .booking-form label { font-size: 0.78rem; color: var(--ink-soft); font-weight: 600; }
+        .booking-form input, .booking-form select {
+            padding: 0.6rem 0.8rem;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-family: inherit;
+            outline: none;
+            background: var(--cream);
+            color: var(--ink);
+            transition: border 0.3s;
+        }
+        .booking-form input:focus, .booking-form select:focus { border-color: var(--wine); }
+
         /* ===== ЧАТ ===== */
-        .chat-widget { position: fixed; bottom: 24px; right: 24px; z-index: 9999; }
+        .chat-widget { position: fixed; bottom: 22px; right: 22px; z-index: 9999; }
         .chat-toggle {
-            width: 58px; height: 58px;
+            width: 56px; height: 56px;
             background: var(--wine); color: #fff;
             border: none; border-radius: 50%;
-            font-size: 1.35rem;
+            font-size: 1.3rem;
             cursor: pointer;
             box-shadow: 0 10px 26px rgba(122,46,42,0.35);
             transition: all 0.45s var(--ease);
         }
         .chat-toggle:hover { background: #61221f; transform: scale(1.08) rotate(-8deg); }
         .chat-window {
-            position: absolute; bottom: 72px; right: 0;
-            width: 340px; height: 460px;
+            position: absolute; bottom: 70px; right: 0;
+            width: 320px; height: 440px;
             background: var(--paper);
             border-radius: 22px;
             box-shadow: var(--shadow-2);
@@ -364,20 +316,20 @@
         .chat-window.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: all; }
         .chat-header {
             background: var(--wine); color: #fff;
-            padding: 1.1rem 1.2rem;
-            font-size: 0.9rem;
+            padding: 1rem 1.1rem;
+            font-size: 0.88rem;
             display: flex; justify-content: space-between; align-items: center;
             font-family: system-ui, sans-serif;
         }
-        .chat-header button { background: none; border: none; color: #fff; cursor: pointer; font-size: 1.05rem; opacity: 0.8; transition: opacity 0.3s; }
+        .chat-header button { background: none; border: none; color: #fff; cursor: pointer; font-size: 1rem; opacity: 0.8; transition: opacity 0.3s; }
         .chat-header button:hover { opacity: 1; }
-        .chat-messages { flex: 1; padding: 1rem; overflow-y: auto; background: var(--cream); }
+        .chat-messages { flex: 1; padding: 0.9rem; overflow-y: auto; background: var(--cream); }
         .message {
             max-width: 85%;
-            padding: 0.7rem 1rem;
+            padding: 0.65rem 0.9rem;
             border-radius: 16px;
-            font-size: 0.85rem;
-            margin-bottom: 0.6rem;
+            font-size: 0.83rem;
+            margin-bottom: 0.55rem;
             line-height: 1.5;
             font-family: system-ui, sans-serif;
             animation: riseIn 0.4s var(--ease);
@@ -385,16 +337,16 @@
         .message.support { background: var(--paper); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
         .message.user { background: var(--wine); color: #fff; margin-left: auto; border-bottom-right-radius: 4px; }
         .chat-input-area {
-            display: flex; padding: 0.8rem; gap: 0.5rem;
+            display: flex; padding: 0.7rem; gap: 0.5rem;
             border-top: 1px solid var(--line);
             background: var(--paper);
         }
         .chat-input-area input {
             flex: 1;
-            padding: 0.65rem 1rem;
+            padding: 0.6rem 0.9rem;
             border: 1px solid var(--line);
             border-radius: 30px;
-            font-size: 0.85rem;
+            font-size: 0.83rem;
             outline: none;
             font-family: system-ui, sans-serif;
             background: var(--cream);
@@ -405,49 +357,111 @@
         .chat-input-area button {
             background: var(--wine); color: #fff;
             border: none;
-            width: 40px; height: 40px;
+            width: 38px; height: 38px;
             border-radius: 50%;
             cursor: pointer;
             transition: all 0.4s var(--ease);
         }
         .chat-input-area button:hover { background: #61221f; transform: scale(1.06); }
 
-        @media (max-width: 900px) {
-            body { overflow: auto; height: auto; }
-            .layout { flex-direction: column; height: auto; }
-            .left-panel { width: 100%; height: auto; overflow: visible; order: 2; padding: 1.2rem; }
-            .right-panel { height: 58vh; min-height: 340px; order: 1; }
-            .attraction-block.open .block-details { max-height: 1000px; }
-            .chat-window { width: calc(100vw - 32px); right: -8px; }
+        /* ===== АДМИН ===== */
+        .admin-fab {
+            position: fixed; bottom: 22px; left: 22px; z-index: 9999;
+            width: 44px; height: 44px; border-radius: 50%;
+            background: var(--paper); color: var(--ink-soft);
+            border: 1px solid var(--line); cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1rem; box-shadow: var(--shadow-1);
+            transition: all 0.4s var(--ease);
+        }
+        .admin-fab:hover { background: var(--wine); color: #fff; transform: rotate(30deg) scale(1.06); }
+        .admin-panel {
+            position: fixed; top: 0; right: 0; width: 320px; height: 100vh;
+            background: var(--paper);
+            box-shadow: -10px 0 40px rgba(43,38,34,0.15);
+            z-index: 10002;
+            transform: translateX(100%);
+            transition: transform 0.45s var(--ease);
+            display: flex; flex-direction: column;
+            padding: 1.5rem; overflow-y: auto;
+            border-left: 1px solid var(--line);
+        }
+        .admin-panel.open { transform: translateX(0); }
+        .admin-panel h2 { font-size: 1.1rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+        .admin-panel h2 i { color: var(--wine); }
+        .admin-panel .close-admin {
+            position: absolute; top: 1.1rem; right: 1.1rem;
+            background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--ink-soft);
+        }
+        .admin-field { margin-bottom: 0.9rem; font-family: system-ui, sans-serif; }
+        .admin-field label { display: block; font-size: 0.76rem; color: var(--ink-soft); margin-bottom: 0.3rem; font-weight: 600; }
+        .admin-field input {
+            width: 100%; padding: 0.6rem 0.8rem;
+            border: 1px solid var(--line); border-radius: 10px;
+            font-size: 0.85rem; font-family: inherit; outline: none;
+            background: var(--cream); color: var(--ink);
+            transition: border 0.2s;
+        }
+        .admin-field input:focus { border-color: var(--wine); }
+        .admin-btn {
+            width: 100%; padding: 0.65rem; border: none; border-radius: 12px;
+            background: var(--wine); color: #fff; font-size: 0.84rem; font-weight: 600;
+            cursor: pointer; transition: background 0.3s;
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+            font-family: system-ui, sans-serif;
+        }
+        .admin-btn:hover { background: #61221f; }
+        .admin-status { font-size: 0.76rem; margin-top: 0.6rem; min-height: 1.2em; font-family: system-ui, sans-serif; }
+        .admin-status.ok { color: #2e7d32; }
+        .admin-status.err { color: var(--wine); }
+        .admin-list { margin-top: 1.2rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+        .admin-list-item {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0.5rem 0; border-bottom: 1px solid var(--line);
+            font-size: 0.8rem; font-family: system-ui, sans-serif;
+            gap: 0.5rem;
+        }
+        .admin-list-item span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .admin-list-item small { color: var(--ink-soft); font-size: 0.7rem; }
+        .admin-list-item button {
+            background: none; border: none; color: var(--wine); cursor: pointer;
+            font-size: 0.85rem; padding: 0.2rem 0.4rem; border-radius: 6px;
+        }
+        .admin-list-item button:hover { background: rgba(122,46,42,0.08); }
+        .admin-note {
+            font-size: 0.72rem; color: var(--ink-soft); background: var(--cream);
+            padding: 0.7rem; border-radius: 10px; margin-top: 1rem; line-height: 1.5;
+            font-family: system-ui, sans-serif;
+        }
+
+        @media (max-width: 700px) {
+            .page { padding: 1.2rem 1rem 2rem; }
+            header { padding: 1.4rem 1.3rem 1.2rem; }
+            .header-titles h1 { font-size: 1.3rem; }
+            .attraction-block.open .block-details { max-height: 1100px; }
+            .chat-window { width: calc(100vw - 32px); right: -6px; }
+            .admin-panel { width: 100%; max-width: 320px; }
         }
     </style>
 </head>
 <body>
-    <div class="layout">
-        <div class="left-panel">
-            <header>
-                <div class="header-top">
-                    <div class="bird-icon">
-                        <img src="images/bird.jpg" alt="Вологда" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <div style="display:none; width:100%; height:100%; color:var(--wine); font-weight:800; font-size:0.6rem; line-height:1.1; text-transform:uppercase; flex-direction:column; justify-content:center; font-family:system-ui,sans-serif;">
-                            <span>Вологодь</span><span>душа</span><span>Севера</span>
-                        </div>
-                    </div>
-                    <div class="header-titles">
-                        <h1><b>Вологда</b> <span>— тихий путеводитель</span></h1>
+    <div class="page">
+        <header>
+            <div class="header-top">
+                <div class="bird-icon">
+                    <img src="images/bird.jpg" alt="Вологда" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div style="display:none; width:100%; height:100%; color:var(--wine); font-weight:800; font-size:0.6rem; line-height:1.1; text-transform:uppercase; flex-direction:column; justify-content:center; font-family:system-ui,sans-serif;">
+                        <span>Вологодь</span><span>душа</span><span>Севера</span>
                     </div>
                 </div>
-                <p class="subtitle">Девять мест, которые стоит увидеть. Нажмите на карточку — раскроется история. Иконка <i class="fas fa-map-pin" style="color:var(--wine);"></i> покажет объект на карте, кнопка «Маршрут» откроет путь в Яндекс.Картах.</p>
-            </header>
-            <div class="attractions-list" id="attractionsList"></div>
-            <div class="footer-note"><i class="far fa-copyright"></i> Информация из открытых источников · Вологда, 2027</div>
-        </div>
-        <div class="right-panel">
-            <div class="map-hint"><i class="fas fa-feather-alt"></i> Клик по метке или иконке у названия — показать на карте</div>
-            <div id="map-container">
-                <div id="map"></div>
+                <div class="header-titles">
+                    <h1><b>Вологда</b> <span>— тихий путеводитель</span></h1>
+                </div>
             </div>
-        </div>
+            <p class="subtitle">Девять мест, которые стоит увидеть. Нажмите на карточку — раскроется история, контакты и возможность оставить заявку на экскурсию.</p>
+        </header>
+        <div class="attractions-list" id="attractionsList"></div>
+        <div class="footer-note"><i class="far fa-copyright"></i> Информация из открытых источников · Вологда, 2027</div>
     </div>
 
     <div class="modal-overlay" id="modalOverlay">
@@ -472,146 +486,60 @@
         </div>
     </div>
 
-    <script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU&apikey=ВАШ_API_КЛЮЧ" type="text/javascript"></script>
+    <!-- АДМИН -->
+    <button class="admin-fab" id="adminFab" title="Админ-панель"><i class="fas fa-lock"></i></button>
+    <div class="admin-panel" id="adminPanel">
+        <button class="close-admin" id="closeAdmin"><i class="fas fa-times"></i></button>
+        <h2><i class="fas fa-lock"></i> Админ-панель</h2>
+        <div id="adminLogin">
+            <div class="admin-field">
+                <label>Пароль</label>
+                <input type="password" id="adminPassword" placeholder="Введите пароль">
+            </div>
+            <button class="admin-btn" id="loginBtn">Войти</button>
+            <div class="admin-status" id="loginStatus"></div>
+        </div>
+        <div id="adminContent" style="display:none;">
+            <p style="font-size:0.8rem; color:var(--ink-soft); margin-bottom:1rem; font-family:system-ui,sans-serif;">Заявки, отправленные через формы на сайте.</p>
+            <div class="admin-list" id="adminList">
+                <h3 style="font-size:0.85rem; margin-bottom:0.6rem; font-family:system-ui,sans-serif;">Заявки</h3>
+                <div id="adminListItems"><p style="font-size:0.78rem; color:var(--ink-soft);">Пока нет заявок.</p></div>
+            </div>
+            <button class="admin-btn" id="refreshBtn" style="margin-top:1rem;"><i class="fas fa-sync"></i> Обновить</button>
+            <div class="admin-note">
+                <b>Демо-режим:</b> заявки хранятся локально в браузере (localStorage). Для реального хранения запустите <b>server.js</b>.
+            </div>
+        </div>
+    </div>
+
     <script>
+        const ADMIN_PASSWORD = 'admin';
+
         const attractions = [
-            {
-                name: 'Вологодский кремль',
-                address: 'ул. Сергея Орлова, 15',
-                phone: '8 (8172) 72-25-11',
-                age: '0+',
-                desc: 'Историко-архитектурный ансамбль, заложенный как крепость в 1567 году по приказу Ивана Грозного.',
-                history: 'Вологодский кремль был заложен в 1565–1567 годах по указу Ивана Грозного. До наших дней сохранились Софийский собор и комплекс Архиерейского двора.',
-                image: 'images/kremlin.jpe',
-                coords: [59.223778, 39.883053]
-            },
-            {
-                name: 'Софийский собор',
-                address: 'Кремлёвская площадь, 3',
-                phone: '8 (8172) 72-25-11',
-                age: '0+',
-                desc: 'Древнейшее сохранившееся каменное сооружение Вологды (1568–1570).',
-                history: 'Софийский собор построен в 1568–1570 годах по распоряжению Ивана Грозного. Внутри сохранились уникальные фрески 1686–1688 годов.',
-                image: 'images/sofia.jpe',
-                coords: [59.224444, 39.882500]
-            },
-            {
-                name: 'Музей кружева',
-                address: 'Кремлёвская площадь, 12',
-                phone: '8 (8172) 72-16-56',
-                age: '6+',
-                desc: 'Посвящён знаменитому вологодскому кружеву. Промысел возник в XIX веке.',
-                history: 'Музей кружева открылся в 2010 году в здании начала XIX века. Экспозиция рассказывает об истории вологодского кружева.',
-                image: 'images/lace.jpe',
-                coords: [59.223886, 39.884770]
-            },
-            {
-                name: 'Дом Засецких',
-                address: 'ул. Ленинградская, 12',
-                phone: '—',
-                age: '12+',
-                desc: 'Старейшее сохранившееся деревянное здание Вологды (1790-е).',
-                history: 'Дом Засецких — один из лучших образцов деревянного зодчества Вологды. Построен в конце XVIII века.',
-                image: 'images/zasetsky.jpe',
-                coords: [59.223908, 39.876353]
-            },
-            {
-                name: 'Музей «Вологодская ссылка»',
-                address: 'ул. М. Ульяновой, 33',
-                phone: '8 (8172) 56-21-07',
-                age: '12+',
-                desc: 'Здесь в 1911–1912 годах жил И. В. Сталин в ссылке.',
-                history: 'Музей открылся в 2006 году. Экспозиция рассказывает о ссыльных: Сталине, Бердяеве, Луначарском.',
-                image: 'images/exile.jpe',
-                coords: [59.215808, 39.884419]
-            },
-            {
-                name: 'Дом Петра I',
-                address: 'Советский проспект, 47',
-                phone: '8 (8172) 75-27-59',
-                age: '6+',
-                desc: 'Пётр I останавливался здесь пять раз. Первый музей Вологды.',
-                history: 'Дом Петра I — памятник архитектуры XVII века. В 1872 году в здании был основан первый музей города.',
-                image: 'images/peter.jpe',
-                coords: [59.209958, 39.908169]
-            },
-            {
-                name: 'Памятник 800-летию Вологды',
-                address: 'Кремлёвская площадь',
-                phone: '—',
-                age: '0+',
-                desc: 'Стела в честь 800-летия основания города, установленная в 1947 году.',
-                history: 'Обелиск был торжественно открыт в 1947 году на Кремлёвской площади.',
-                image: 'images/obelisk.webp',
-                coords: [59.229176, 39.874865]
-            },
-            {
-                name: 'Музей «Мир забытых вещей»',
-                address: 'ул. Ленинградская, 6',
-                phone: '8 (8172) 21-14-17',
-                age: '6+',
-                desc: 'Музей быта вологжан до революции.',
-                history: 'Первый этаж рассказывает о быте жителей Вологды до революции.',
-                image: 'images/mir-veshchey.jpg',
-                coords: [59.224767, 39.877083]
-            },
-            {
-                name: 'Памятник К. Н. Батюшкову',
-                address: 'Кремлёвская площадь',
-                phone: '—',
-                age: '0+',
-                desc: 'Памятник поэту, предшественнику Пушкина. Установлен в 1987 году.',
-                history: 'Памятник Константину Батюшкову установлен в 1987 году к 200-летию со дня рождения поэта.',
-                image: 'images/batyushkov.jpg',
-                coords: [59.224711, 39.883986]
-            }
+            { name: 'Вологодский кремль', address: 'ул. Сергея Орлова, 15', phone: '8 (8172) 72-25-11', age: '0+', desc: 'Историко-архитектурный ансамбль, заложенный как крепость в 1567 году по приказу Ивана Грозного.', history: 'Вологодский кремль был заложен в 1565–1567 годах по указу Ивана Грозного. До наших дней сохранились Софийский собор и комплекс Архиерейского двора.', image: 'images/kremlin.jpe' },
+            { name: 'Софийский собор', address: 'Кремлёвская площадь, 3', phone: '8 (8172) 72-25-11', age: '0+', desc: 'Древнейшее сохранившееся каменное сооружение Вологды (1568–1570).', history: 'Софийский собор построен в 1568–1570 годах по распоряжению Ивана Грозного. Внутри сохранились уникальные фрески 1686–1688 годов.', image: 'images/sofia.jpe' },
+            { name: 'Музей кружева', address: 'Кремлёвская площадь, 12', phone: '8 (8172) 72-16-56', age: '6+', desc: 'Посвящён знаменитому вологодскому кружеву. Промысел возник в XIX веке.', history: 'Музей кружева открылся в 2010 году в здании начала XIX века. Экспозиция рассказывает об истории вологодского кружева.', image: 'images/lace.jpe' },
+            { name: 'Дом Засецких', address: 'ул. Ленинградская, 12', phone: '—', age: '12+', desc: 'Старейшее сохранившееся деревянное здание Вологды (1790-е).', history: 'Дом Засецких — один из лучших образцов деревянного зодчества Вологды. Построен в конце XVIII века.', image: 'images/zasetsky.jpe' },
+            { name: 'Музей «Вологодская ссылка»', address: 'ул. М. Ульяновой, 33', phone: '8 (8172) 56-21-07', age: '12+', desc: 'Здесь в 1911–1912 годах жил И. В. Сталин в ссылке.', history: 'Музей открылся в 2006 году. Экспозиция рассказывает о ссыльных: Сталине, Бердяеве, Луначарском.', image: 'images/exile.jpe' },
+            { name: 'Дом Петра I', address: 'Советский проспект, 47', phone: '8 (8172) 75-27-59', age: '6+', desc: 'Пётр I останавливался здесь пять раз. Первый музей Вологды.', history: 'Дом Петра I — памятник архитектуры XVII века. В 1872 году в здании был основан первый музей города.', image: 'images/peter.jpe' },
+            { name: 'Памятник 800-летию Вологды', address: 'Кремлёвская площадь', phone: '—', age: '0+', desc: 'Стела в честь 800-летия основания города, установленная в 1947 году.', history: 'Обелиск был торжественно открыт в 1947 году на Кремлёвской площади.', image: 'images/obelisk.webp' },
+            { name: 'Музей «Мир забытых вещей»', address: 'ул. Ленинградская, 6', phone: '8 (8172) 21-14-17', age: '6+', desc: 'Музей быта вологжан до революции.', history: 'Первый этаж рассказывает о быте жителей Вологды до революции.', image: 'images/mir-veshchey.jpg' },
+            { name: 'Памятник К. Н. Батюшкову', address: 'Кремлёвская площадь', phone: '—', age: '0+', desc: 'Памятник поэту, предшественнику Пушкина. Установлен в 1987 году.', history: 'Памятник Константину Батюшкову установлен в 1987 году к 200-летию со дня рождения поэта.', image: 'images/batyushkov.jpg' }
         ];
 
         const list = document.getElementById('attractionsList');
         const modalOverlay = document.getElementById('modalOverlay');
         const modalContent = document.getElementById('modalContent');
 
-        let map = null;
-        let placemarks = [];
-
-        ymaps.ready(() => {
-            map = new ymaps.Map('map', {
-                center: [59.2215, 39.8860],
-                zoom: 13,
-                controls: ['zoomControl', 'fullscreenControl', 'geolocationControl']
-            });
-
-            attractions.forEach((attr, i) => {
-                const pm = new ymaps.Placemark(attr.coords, {
-                    balloonContentHeader: `<b>${attr.name}</b>`,
-                    balloonContentBody: `${attr.desc}<br><small>${attr.address}</small><br><b>Возраст: ${attr.age}</b>`,
-                    hintContent: attr.name
-                }, { preset: 'islands#redIcon' });
-
-                pm.events.add('click', () => {
-                    map.setCenter(attr.coords, 15, { duration: 400 });
-                    pm.balloon.open();
-                });
-
-                map.geoObjects.add(pm);
-                placemarks.push(pm);
-            });
-        });
-
         attractions.forEach((attr, i) => {
             const block = document.createElement('div');
             block.className = 'attraction-block';
-            block.dataset.index = i;
-            const yandexRoute = `https://yandex.ru/maps/?rtext=~${attr.coords[0]},${attr.coords[1]}&rtt=auto`;
             block.innerHTML = `
                 <div class="block-content">
                     <div class="block-header">
                         <div class="block-image"><img src="${attr.image}" onerror="this.style.display='none';this.parentElement.innerHTML='<i class=\\'fas fa-image\\'></i>';"></div>
                         <div class="block-title">
-                            <div class="block-title-row">
-                                <h2>${attr.name}</h2>
-                                <button class="btn-map-icon show-on-map" data-i="${i}" title="Показать на карте"><i class="fas fa-map-pin"></i></button>
-                            </div>
+                            <h2>${attr.name}</h2>
                             <div class="block-rating-mini"><i class="fas fa-location-dot" style="color:var(--wine);"></i> ${attr.address}</div>
                         </div>
                     </div>
@@ -623,35 +551,20 @@
                         </div>
                         <div class="age-badge"><i class="fas fa-child"></i> ${attr.age}</div>
                         <div class="btn-group">
-                            <a class="btn btn-wine" href="${yandexRoute}" target="_blank" rel="noopener"><i class="fas fa-route"></i> Маршрут в Яндекс.Картах</a>
-                            <button class="btn btn-ghost info-btn" data-i="${i}"><i class="fas fa-book-open"></i> Подробнее</button>
+                            <button class="btn btn-wine order-btn" data-i="${i}"><i class="fas fa-envelope"></i> Отправить заявку</button>
+                            ${attr.phone !== '—' ? `<a class="btn btn-ghost" href="tel:${attr.phone.replace(/[^+\d]/g, '')}"><i class="fas fa-phone-alt"></i> Позвонить</a>` : ''}
                         </div>
                     </div>
                 </div>`;
             list.appendChild(block);
 
-            block.querySelector('.block-header').addEventListener('click', (e) => {
-                if (e.target.closest('.show-on-map')) return;
-                block.classList.toggle('open');
-            });
-
-            block.querySelector('.show-on-map').addEventListener('click', (e) => {
-                e.stopPropagation();
-                if (!map) return;
-                map.setCenter(attr.coords, 16, { duration: 500 });
-                placemarks[i].balloon.open();
-            });
-
-            block.querySelector('.info-btn').addEventListener('click', (e) => {
-                e.stopPropagation();
-                openModal(attractions[i]);
-            });
+            block.querySelector('.block-header').addEventListener('click', () => block.classList.toggle('open'));
+            block.querySelector('.order-btn').addEventListener('click', (e) => { e.stopPropagation(); openModal(attractions[i]); });
         });
 
         function openModal(attr) {
             modalContent.innerHTML = `
                 <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
-                <div class="modal-image"><img src="${attr.image}" onerror="this.style.display='none';this.parentElement.innerHTML='<i class=\\'fas fa-image\\'></i>';"></div>
                 <h2>${attr.name}</h2>
                 <div class="age-badge"><i class="fas fa-child"></i> Рекомендуемый возраст: ${attr.age}</div>
                 <div class="modal-section">
@@ -668,9 +581,52 @@
                         <div><i class="fas fa-phone-alt"></i> ${attr.phone}</div>
                         <div><i class="fas fa-location-dot"></i> ${attr.address}</div>
                     </div>
+                </div>
+                <div class="modal-section">
+                    <h3><i class="fas fa-envelope"></i> Заявка на экскурсию</h3>
+                    <form class="booking-form" id="bookingForm">
+                        <label>Дата</label>
+                        <input type="date" name="date" required>
+                        <label>Время</label>
+                        <input type="time" name="time" required>
+                        <label>Количество человек</label>
+                        <input type="number" name="people" min="1" max="20" value="2" required>
+                        <label>Ваше имя</label>
+                        <input type="text" name="name" placeholder="Иван" required>
+                        <label>Телефон или e-mail</label>
+                        <input type="text" name="contact" placeholder="+7 ... или mail@..." required>
+                        <button type="submit" class="btn btn-wine" style="margin-top:0.3rem;"><i class="fas fa-check"></i> Отправить заявку</button>
+                    </form>
                 </div>`;
             modalOverlay.classList.add('active');
             document.getElementById('modalClose').addEventListener('click', () => modalOverlay.classList.remove('active'));
+
+            document.getElementById('bookingForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const fd = new FormData(e.target);
+                const payload = {
+                    attraction: attr.name,
+                    date: fd.get('date'),
+                    time: fd.get('time'),
+                    people: fd.get('people'),
+                    name: fd.get('name'),
+                    contact: fd.get('contact'),
+                    createdAt: new Date().toISOString()
+                };
+                // Сохраняем локально (демо). Если есть server.js — шлём POST.
+                const saved = JSON.parse(localStorage.getItem('bookings') || '[]');
+                saved.push(payload);
+                localStorage.setItem('bookings', JSON.stringify(saved));
+
+                fetch('/api/booking', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                }).catch(() => {});
+
+                alert('Заявка отправлена! Мы свяжемся с вами.');
+                modalOverlay.classList.remove('active');
+            });
         }
 
         modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) modalOverlay.classList.remove('active'); });
@@ -695,12 +651,7 @@
         }
 
         const GOP_RATING = [
-            ['Центр', 1],
-            ['ПЗ (Прилуки/ПЗ)', 2],
-            ['Бывалово', 3],
-            ['Заречье', 4],
-            ['Затон / Водники', 5],
-            ['Осаново и прочее', 6]
+            ['Центр', 1], ['ПЗ', 2], ['Бывалово', 3], ['Заречье', 4], ['Затон / Водники', 5], ['Осаново и прочее', 6]
         ];
 
         function sendUserMessage() {
@@ -710,29 +661,20 @@
             chatInput.value = '';
             const lower = text.toLowerCase();
 
-            // Пасхалка
             if (lower.includes('савелий') && lower.includes('чушпан')) {
                 const rows = GOP_RATING.map(([name, score]) =>
                     `<div style="display:flex;justify-content:space-between;gap:0.5rem;padding:0.15rem 0;">
                         <span>${name}</span><b style="color:var(--wine);">${score} ${score === 1 ? 'балл' : (score < 5 ? 'балла' : 'баллов')}</b>
                     </div>`).join('');
-                setTimeout(() => addMessage(
-                    `<b>Гоп-рейтинг районов Вологды:</b><div style="margin-top:0.4rem;">${rows}</div>`,
-                    'support'
-                ), 400);
+                setTimeout(() => addMessage(`<b>Гоп-рейтинг районов Вологды:</b><div style="margin-top:0.4rem;">${rows}</div>`, 'support'), 400);
                 return;
             }
-
             if (lower.includes('почт') || lower.includes('mail') || lower.includes('связ')) {
                 setTimeout(() => addMessage('Напишите нам: <b>dorfavolkova@yandex.ru</b>', 'support'), 400);
                 return;
             }
-            if (lower.includes('билет') || lower.includes('экскурс')) {
-                setTimeout(() => addMessage('Билеты и экскурсии — в карточке места, кнопка «Подробнее».', 'support'), 400);
-                return;
-            }
-            if (lower.includes('маршрут') || lower.includes('карт')) {
-                setTimeout(() => addMessage('Нажмите «Маршрут в Яндекс.Картах» в карточке — откроется готовый путь.', 'support'), 400);
+            if (lower.includes('билет') || lower.includes('экскурс') || lower.includes('заявк')) {
+                setTimeout(() => addMessage('Оставьте заявку в карточке места — кнопка «Отправить заявку».', 'support'), 400);
                 return;
             }
             setTimeout(() => addMessage('Попробуйте перезагрузить сайт. Если не помогло — напишите нам: <b>dorfavolkova@yandex.ru</b>', 'support'), 500);
@@ -740,6 +682,67 @@
 
         chatSend.addEventListener('click', sendUserMessage);
         chatInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') sendUserMessage(); });
+
+        // ===== АДМИН =====
+        const adminFab = document.getElementById('adminFab');
+        const adminPanel = document.getElementById('adminPanel');
+        const closeAdmin = document.getElementById('closeAdmin');
+        const adminLogin = document.getElementById('adminLogin');
+        const adminContent = document.getElementById('adminContent');
+        const adminPassword = document.getElementById('adminPassword');
+        const loginBtn = document.getElementById('loginBtn');
+        const loginStatus = document.getElementById('loginStatus');
+        const adminListItems = document.getElementById('adminListItems');
+        const refreshBtn = document.getElementById('refreshBtn');
+
+        let isAdmin = false;
+
+        adminFab.addEventListener('click', () => adminPanel.classList.toggle('open'));
+        closeAdmin.addEventListener('click', () => adminPanel.classList.remove('open'));
+
+        loginBtn.addEventListener('click', () => {
+            if (adminPassword.value === ADMIN_PASSWORD) {
+                isAdmin = true;
+                adminLogin.style.display = 'none';
+                adminContent.style.display = 'block';
+                renderBookings();
+            } else {
+                loginStatus.textContent = 'Неверный пароль';
+                loginStatus.className = 'admin-status err';
+            }
+        });
+
+        function renderBookings() {
+            const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+            if (!bookings.length) {
+                adminListItems.innerHTML = '<p style="font-size:0.78rem; color:var(--ink-soft);">Пока нет заявок.</p>';
+                return;
+            }
+            adminListItems.innerHTML = '';
+            bookings.slice().reverse().forEach((b, i) => {
+                const item = document.createElement('div');
+                item.className = 'admin-list-item';
+                item.innerHTML = `<div style="flex:1; min-width:0;">
+                    <span style="display:block;">${b.attraction}</span>
+                    <small>${b.name} · ${b.date} ${b.time} · ${b.people} чел.</small><br>
+                    <small>${b.contact}</small>
+                </div>`;
+                const del = document.createElement('button');
+                del.innerHTML = '<i class="fas fa-trash"></i>';
+                del.addEventListener('click', () => {
+                    if (!confirm('Удалить заявку?')) return;
+                    const all = JSON.parse(localStorage.getItem('bookings') || '[]');
+                    const realIndex = all.length - 1 - i;
+                    all.splice(realIndex, 1);
+                    localStorage.setItem('bookings', JSON.stringify(all));
+                    renderBookings();
+                });
+                item.appendChild(del);
+                adminListItems.appendChild(item);
+            });
+        }
+
+        refreshBtn.addEventListener('click', renderBookings);
     </script>
 </body>
 </html>
